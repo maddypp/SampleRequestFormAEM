@@ -1,0 +1,21 @@
+/* ==========================================================================
+   Fonts  (clientlib-base)
+   The font files live in this clientlib's resources/ folder, so the relative
+   url() below works both locally and once AEM serves the clientlib
+   (/etc.clientlibs/<project>/clientlibs/clientlib-base/resources/fonts/...).
+
+   If the AEM site already loads B. Braun Type Digital globally, delete this
+   file and point --bbsr-font-heading (tokens.css) at the site's family name.
+
+   Note: as in the original build, only the Regular weight is declared, so
+   headings use the browser's synthetic bold. BBraunTypeDigitalWeb-Bold.woff2
+   is shipped in resources/fonts/ if the brand team wants the true bold:
+   add a second @font-face with font-weight:700.
+   ========================================================================== */
+@font-face{
+  font-family:'BBraunTypeDigital';
+  src:url('../resources/fonts/BBraunTypeDigitalWeb-Regular.woff2') format('woff2');
+  font-weight:normal;
+  font-style:normal;
+  font-display:swap;
+}

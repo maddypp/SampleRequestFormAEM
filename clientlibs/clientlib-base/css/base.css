@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Base + shared patterns  (clientlib-base)
+   - Element resets are wrapped in :where(.bbsr) so they only apply inside the
+     app and keep the same (low) specificity as the original global rules.
+   - Shared patterns used by more than one component live here:
+     .bbsr-step, .bbsr-pill, .bbsr-button, .bbsr-icon-button, .bbsr-back-link,
+     .bbsr-empty-state, .bbsr-crumbs, .bbsr-modal, .bbsr-toast,
+     .bbsr-product-media, .bbsr-u-sr-only
+   ========================================================================== */
+
+/* ---- scoped resets ---- */
+:where(.bbsr),:where(.bbsr) *{box-sizing:border-box}
+.bbsr{background:var(--bbsr-bg);color:var(--bbsr-ink);font:16px/1.5 var(--bbsr-font-body)}
+:where(.bbsr) h1,:where(.bbsr) h2,:where(.bbsr) h3{font-family:var(--bbsr-font-heading);font-weight:700;letter-spacing:-.01em;line-height:1.15;margin:0}
+:where(.bbsr) button{font:inherit;color:inherit}
+:where(.bbsr) :focus-visible{outline:3px solid var(--bbsr-focus);outline-offset:3px}
+.bbsr [hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.bbsr *{transition:none!important;animation:none!important}}
+.bbsr-u-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+body.bbsr-noscroll{overflow:hidden}
+
+/* ---- app shell: checkout mode hides every flow step ---- */
+.bbsr--checkout [data-bbsr-flow-step]{display:none!important}
+
+/* ---- step (full-height section used by category, filter, grid, checkout) ---- */
+.bbsr-step{min-height:calc(100vh - 60px);scroll-margin-top:64px;padding:56px 20px 64px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;animation:bbsr-rise .5s ease both}
+.bbsr-step__heading{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:8px}
+.bbsr-step__intro{color:var(--bbsr-muted);margin:0 0 28px;max-width:560px}
+@keyframes bbsr-rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@media(max-width:700px){.bbsr-step{scroll-margin-top:110px}}
+
+/* ---- pill ---- */
+.bbsr-pill{border:1.5px solid var(--bbsr-line);background:var(--bbsr-card);border-radius:999px;padding:7px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;font-size:.9rem}
+.bbsr-pill__value{color:var(--bbsr-teal)}
+.bbsr-pill--primary{background:var(--bbsr-teal);border-color:var(--bbsr-teal);color:#fff}
+.bbsr-pill--primary .bbsr-pill__value{color:#fff;background:rgba(255,255,255,.22);border-radius:999px;padding:0 8px}
+
+/* ---- crumbs (row of static pills) ---- */
+.bbsr-crumbs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px;justify-content:flex-start}
+.bbsr-crumbs--compact{margin-bottom:10px}
+.bbsr-crumbs .bbsr-pill{cursor:default;font-size:.82rem;padding:4px 12px}
+
+/* ---- buttons ---- */
+.bbsr-button{font:inherit;font-weight:700;background:var(--bbsr-teal);color:#fff;border:0;border-radius:999px;padding:15px 30px;cursor:pointer;min-height:52px}
+.bbsr-button:hover:not(:disabled){background:var(--bbsr-teal-d)}
+.bbsr-button:disabled{opacity:.45;cursor:not-allowed}
+.bbsr-button--secondary{background:transparent;color:var(--bbsr-teal);border:2px solid var(--bbsr-teal)}
+.bbsr-button--submit{background:var(--bbsr-accent);color:#fff}
+.bbsr-button--submit:hover:not(:disabled){background:var(--bbsr-accent-d)}
+.bbsr-button--submit:focus-visible{outline:3px solid var(--bbsr-focus);outline-offset:2px}
+
+.bbsr-icon-button{all:unset;cursor:pointer;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;color:var(--bbsr-muted)}
+.bbsr-icon-button:hover{background:#f1f1f1;color:#b4492d}
+
+.bbsr-back-link{all:unset;cursor:pointer;color:var(--bbsr-teal);font-weight:700;display:inline-flex;gap:6px;margin-bottom:14px}
+.bbsr-back-link:hover{text-decoration:underline}
+
+/* ---- empty state ---- */
+.bbsr-empty-state{border:2px dashed var(--bbsr-line);border-radius:var(--bbsr-radius);padding:36px;text-align:center;color:var(--bbsr-muted)}
+
+/* ---- toast ---- */
+.bbsr-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#14282b;color:#fff;padding:12px 20px;border-radius:999px;z-index:60;box-shadow:var(--bbsr-shadow);font-size:.92rem}
+
+/* ---- modal (shared by persona-modal and contact-modal) ---- */
+.bbsr-modal{position:fixed;inset:0;z-index:80;background:rgba(20,40,43,.62);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:20px;animation:bbsr-fade-in .2s ease both}
+.bbsr-modal[hidden]{display:none!important}
+@keyframes bbsr-fade-in{from{opacity:0}to{opacity:1}}
+.bbsr-modal__close{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.14);color:#fff;font-size:1.25rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.bbsr-modal__close:hover,.bbsr-modal__close:focus-visible{background:rgba(255,255,255,.28);outline:2px solid #fff;outline-offset:2px}
+.bbsr-modal__card{background:var(--bbsr-card);border-radius:22px;padding:30px 28px 26px;width:min(440px,100%);box-shadow:0 24px 70px rgba(0,0,0,.35);text-align:left}
+.bbsr-modal__title{margin:0 0 4px;font-size:1.6rem}
+.bbsr-modal__intro{color:var(--bbsr-muted);margin:0 0 18px}
+
+/* ---- product media (photo from DAM, falls back to a drawn SVG) ---- */
+.bbsr-product-media{display:block;object-fit:contain;mix-blend-mode:multiply}

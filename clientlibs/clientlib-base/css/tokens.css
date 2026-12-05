@@ -1,0 +1,36 @@
+/* ==========================================================================
+   Design tokens  (clientlib-base)
+   All tokens are scoped to the app root (.bbsr) so nothing leaks into the
+   rest of the AEM page. Prefix: --bbsr-
+   ========================================================================== */
+.bbsr{
+  /* colour */
+  --bbsr-ink:#14282b;
+  --bbsr-muted:#587073;
+  --bbsr-line:#d9e2e2;
+  --bbsr-bg:#f7f4ee;
+  --bbsr-card:#fff;
+  --bbsr-teal:#00A97A;
+  --bbsr-teal-d:#075b50;
+  --bbsr-teal-soft:#dff2ee;
+  --bbsr-warm:#e07a5f;
+  --bbsr-warm-soft:#F0EDE6;
+  --bbsr-green:#00a96b;        /* order buttons, table headings, success tick */
+  --bbsr-green-d:#008f5a;
+  --bbsr-green-text:#007a50;
+  --bbsr-error:#d0021b;
+  --bbsr-focus:#f2a900;
+  --bbsr-accent:#9E2AB5;       /* submit button + privacy link */
+  --bbsr-accent-d:#7f2192;
+
+  /* shape + depth */
+  --bbsr-radius:18px;
+  --bbsr-shadow:0 2px 4px rgba(20,40,43,.06),0 10px 30px rgba(20,40,43,.08);
+
+  /* type */
+  --bbsr-font-body:"Avenir Next","Segoe UI",system-ui,sans-serif;
+  --bbsr-font-heading:'BBraunTypeDigital',"Iowan Old Style",arial;
+
+  /* layout: updated at runtime by back-nav.js with the real header height */
+  --bbsr-header-h:56px;
+}
