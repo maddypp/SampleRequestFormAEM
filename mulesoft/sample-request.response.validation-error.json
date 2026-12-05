@@ -1,0 +1,16 @@
+{
+  "error": {
+    "code": "VALIDATION_FAILED",
+    "message": "One or more fields are invalid.",
+    "details": [
+      {
+        "field": "requester.email",
+        "message": "Enter a valid email address."
+      },
+      {
+        "field": "delivery.address",
+        "message": "We cannot deliver to PO boxes."
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+/* ==========================================================================
+   Category picker  (.bbsr-category-picker)  - step 2: ostomy or continence.
+   Sits on .bbsr-step (base.css) for layout + heading styles.
+   ========================================================================== */
+.bbsr-category-picker__options{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:min(760px,100%)}
+@media(max-width:640px){.bbsr-category-picker__options{grid-template-columns:1fr}}
+.bbsr-category-picker__option{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bbsr-card);border:2px solid var(--bbsr-line);border-radius:var(--bbsr-radius);padding:30px 22px;box-shadow:var(--bbsr-shadow);display:flex;flex-direction:column;align-items:center;gap:10px;transition:transform .2s,border-color .2s}
+.bbsr-category-picker__option:hover,.bbsr-category-picker__option:focus-visible{transform:translateY(-4px);border-color:var(--bbsr-teal)}
+.bbsr-category-picker__option[aria-pressed=true]{border-color:var(--bbsr-teal);background:var(--bbsr-teal-soft)}
+.bbsr-category-picker__icon{width:84px;height:84px}
+.bbsr-category-picker__option-title{font-family:var(--bbsr-font-heading);font-size:1.4rem}
+.bbsr-category-picker__option-text{color:var(--bbsr-muted);font-size:.92rem}

@@ -1,0 +1,150 @@
+<!-- ======================================================================
+     COMPONENT: Checkout  (bbsr-checkout)  - "Form"
+     Sample request form + order summary + confirmation screen.
+     Not a flow step: when open, the app root gets .bbsr--checkout and every
+     flow step is hidden.
+     Files: checkout.html / checkout.css / checkout.js / address-autocomplete.js
+
+     Form variants (the form is rendered by checkout.js from state):
+       A. Individual                      -> PERSONAL_USE
+       B. Clinician, "Hospital ward stock"     -> WARD_STOCK
+       C. Clinician, "Patient discharge pack"  -> DISCHARGE_PACK   (same fields as B)
+       D. Clinician, "Send to my patient"      -> SEND_TO_PATIENT
+       + empty-cart state, + confirmation (success) state
+
+     ---------------------------------------------------------------------
+     MULESOFT INTEGRATION: SUBMIT SAMPLE REQUEST
+     Trigger : form submit -> client-side validation passes ->
+               BBSR.api.submitSampleRequest(payload)   (api-client.js)
+     Endpoint: POST BBSR_CONFIG.endpoints.sampleRequest
+               Content-Type: application/json, Idempotency-Key: <clientRequestId>
+     Required fields (client-side validated; MuleSoft should re-validate):
+       all     : items[] (>=1), consent.privacyPolicyAccepted = true
+       A       : requester.firstName, lastName, mobile, email, delivery.address
+       B / C   : requester.firstName, lastName, jobTitle, organisation, mobile, email, delivery.address
+       D       : requester.firstName, lastName, organisation,
+                 patient.fullName, patient.mobile, patient.email, delivery.address (patient's)
+       optional: requester.salutation, delivery.instructions (B/C), comments
+     Payload (example for B; full examples in /mulesoft/):
+       {
+         "clientRequestId": "SR-K3J9QX",
+         "submittedAt": "2026-12-04T05:07:00.000Z",
+         "locale": "en-AU",
+         "persona": "CLINICIAN",                       // CLINICIAN | INDIVIDUAL
+         "requestType": "WARD_STOCK",                  // WARD_STOCK | DISCHARGE_PACK | SEND_TO_PATIENT | PERSONAL_USE
+         "contactEmail": "jane.smith@hospital.com.au", // patient's email for SEND_TO_PATIENT
+         "requester": { "salutation": "MRS", "firstName": "Jane", "lastName": "Smith",
+                        "jobTitle": "Clinical Nurse Consultant", "organisation": "Royal North Shore Hospital",
+                        "mobile": "0412 345 678", "email": "jane.smith@hospital.com.au" },
+         "patient": null,
+         "delivery": { "recipient": "REQUESTER",
+                       "address": { "line1": "1 Reserve Rd", "suburb": "St Leonards", "state": "NSW", "postcode": "2065", "country": "AU" },
+                       "instructions": "Ward 5B, Level 3" },
+         "comments": null,
+         "items": [ { "productCode": "936415P", "productName": "Flexima 3S Base Plate", "colour": "Standard",
+                      "size": "45 mm coupling · Cut-to-fit 15–30 mm", "quantity": 1 } ],
+         "consent": { "marketingOptIn": true, "privacyPolicyAccepted": true },
+         "source": { "channel": "web", "pageUrl": "https://.../sample-request.html" }
+       }
+     Response:
+       2xx  { "reference": "SR-000123", "status": "RECEIVED" }   -> confirmation shows this reference
+       4xx  { "error": { "code": "VALIDATION_FAILED", "message": "...",
+                         "details": [ { "field": "requester.email", "message": "Enter a valid email address." } ] } }
+            -> field errors shown inline (see API_FIELD_MAP in checkout.js)
+       other errors / timeout / network -> "Submit error" message below, form stays filled
+     UI states:
+       idle       Submit enabled
+       submitting button disabled, label "Sending…", aria-busy="true"   (i18n checkout.sending)
+       success    confirmation screen (tick, reference, item count, delivery address)
+       error      red summary box at the top of the form with the Submit Error text, focus moved to it
+       demo       endpoint not configured: nothing sent, payload logged to the console,
+                  confirmation titled "Request ready (demo)"
+     Events: "bbsr:request-submitted" / "bbsr:request-failed" on document (analytics hooks)
+     ---------------------------------------------------------------------
+     MULESOFT INTEGRATION: ADDRESS AUTOCOMPLETE - see address-autocomplete.js
+     and HANDOFF.md. Delivery address inputs call it as the visitor types.
+     ====================================================================== -->
+<!-- AEM DIALOG FIELD: Section Accessible Label (Text) - aria-label -->
+<section class="bbsr-step bbsr-checkout" id="bbsr-checkout" data-cmp-is="bbsr-checkout" hidden aria-label="Checkout">
+  <!-- DYNAMIC DATA: form, summary and confirmation are rendered here by checkout.js -->
+  <div class="bbsr-checkout__mount"></div>
+
+  <!-- ---------- Form copy ---------- -->
+  <!-- AEM DIALOG FIELD: Form Title (Text) -->
+  <template data-bbsr-copy="title">Checkout</template>
+  <!-- AEM DIALOG FIELD: Intro - Clinician (Text) -->
+  <template data-bbsr-copy="introClinician">Request free samples for your hospital, ward or patient.</template>
+  <!-- AEM DIALOG FIELD: Intro - Individual (Text) -->
+  <template data-bbsr-copy="introIndividual">Request your free samples for personal use.</template>
+  <!-- AEM DIALOG FIELD: Required Fields Note (Text) -->
+  <template data-bbsr-copy="requiredNote">Fields marked with an asterisk are required.</template>
+  <!-- AEM DIALOG FIELD: Salutation Legend (Text) -->
+  <template data-bbsr-copy="salutationLegend">Salutation</template>
+  <!-- AEM DIALOG FIELD: Request Type Legend (Text) -->
+  <template data-bbsr-copy="requestTypeLegend">This request is for</template>
+  <!-- AEM DIALOG FIELD: Request Type Prompt - shown until an option is picked (Text) -->
+  <template data-bbsr-copy="requestTypePrompt">Choose an option above to continue.</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Clinician Details (Text) -->
+  <template data-bbsr-copy="headingClinician">Clinician details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Delivery Details (Text) -->
+  <template data-bbsr-copy="headingDelivery">Delivery details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Patient Details (Text) -->
+  <template data-bbsr-copy="headingPatient">Patient details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Patient Delivery Address (Text) -->
+  <template data-bbsr-copy="headingPatientAddress">Patient delivery address</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Your Details (Text) -->
+  <template data-bbsr-copy="headingYourDetails">Your details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Delivery Address (Text) -->
+  <template data-bbsr-copy="headingDeliveryAddress">Delivery address</template>
+
+  <!-- ---------- Consent + legal copy ---------- -->
+  <!-- AEM DIALOG FIELD: Marketing Permission Legend (Text) -->
+  <template data-bbsr-copy="marketingLegend">Marketing Permission</template>
+  <!-- AEM DIALOG FIELD: Marketing Permission Checkbox Text (Text) -->
+  <template data-bbsr-copy="marketingText">Yes, I would like to receive additional information about relevant therapies, products, solutions or events from B. Braun and its contracted distribution partners in future.</template>
+  <!-- AEM DIALOG FIELD: Responsible Organisation Heading (Text) -->
+  <template data-bbsr-copy="responsibleHeading">B. Braun Australia is the responsible organisation</template>
+  <!-- AEM DIALOG FIELD: Privacy Statement (Rich Text). Contains the Privacy Policy link: -->
+  <!-- AEM DIALOG FIELD: Privacy Policy Link (Link / pathfield; external, opens in new tab) - currently https://www.bbraun.com.au/en/privacy-policy.html -->
+  <template data-bbsr-copy="privacyText">The protection of the personal data of our customers is very important to us and we take it very seriously. Your personal data is subject to data protection and the collection and storage is subject to Australia Privacy Laws and our <a href="https://www.bbraun.com.au/en/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>. Under no circumstances will we pass on your personal data to third parties outside of the B. Braun Group or use or store them for any other purposes. Our staff has been trained to handle personal data and is obliged to comply with the data protection regulations.</template>
+  <!-- AEM DIALOG FIELD: Data Protection Legend (Text) -->
+  <template data-bbsr-copy="dataProtectionLegend">Data Protection</template>
+  <!-- AEM DIALOG FIELD: Data Protection Checkbox Text (Text) -->
+  <template data-bbsr-copy="dataProtectionText">I have read the data protection policy and agree with processing of my personal data according to the data protection policy. I can cancel this approval at any time.</template>
+
+  <!-- ---------- Buttons ---------- -->
+  <!-- AEM DIALOG FIELD: Back CTA Label (Text) -->
+  <template data-bbsr-copy="backCta">Back</template>
+  <!-- AEM DIALOG FIELD: Submit CTA Label (Text) -->
+  <template data-bbsr-copy="submitCta">Submit request</template>
+
+  <!-- ---------- Order summary ---------- -->
+  <!-- AEM DIALOG FIELD: Summary Title (Text) -->
+  <template data-bbsr-copy="summaryTitle">Your cart</template>
+  <!-- AEM DIALOG FIELD: Summary Free-of-charge Line (Text) -->
+  <template data-bbsr-copy="summaryFree">All samples are free of charge.</template>
+  <!-- AEM DIALOG FIELD: Summary Empty Message (Text) -->
+  <template data-bbsr-copy="summaryEmpty">Nothing selected.</template>
+  <!-- AEM DIALOG FIELD: Summary "Add more" Link Label (Text) -->
+  <template data-bbsr-copy="summaryAddMore">+ Add more products</template>
+  <!-- AEM DIALOG FIELD: Empty Cart Message (Text) -->
+  <template data-bbsr-copy="emptyCart">Your cart is empty.</template>
+  <!-- AEM DIALOG FIELD: Empty Cart CTA Label (Text) -->
+  <template data-bbsr-copy="emptyCartCta">Choose products</template>
+
+  <!-- ---------- Submission states ---------- -->
+  <!-- AEM DIALOG FIELD: Submit Error Message (Text). {detail} becomes " (ERROR_CODE)" or nothing. -->
+  <template data-bbsr-copy="errorSubmit">Sorry, we couldn’t send your request{detail}. Please check your connection and try again, or use Contact us.</template>
+  <!-- AEM DIALOG FIELD: Confirmation Title (Text) -->
+  <template data-bbsr-copy="successTitle">Request submitted</template>
+  <!-- AEM DIALOG FIELD: Confirmation Reference Line (Rich Text, {reference} = request reference from MuleSoft) -->
+  <template data-bbsr-copy="successReference">Reference <b>{reference}</b>.</template>
+  <!-- AEM DIALOG FIELD: Confirmation Message (Text) -->
+  <template data-bbsr-copy="successText">Your request has been sent to B. Braun Australia.</template>
+  <!-- AEM DIALOG FIELD: Confirmation "Samples" Label (Text) -->
+  <template data-bbsr-copy="successSamplesLabel">Samples</template>
+  <!-- AEM DIALOG FIELD: Confirmation "Deliver to" Label (Text) -->
+  <template data-bbsr-copy="successDeliverLabel">Deliver to</template>
+  <!-- AEM DIALOG FIELD: Confirmation New Request CTA Label (Text) -->
+  <template data-bbsr-copy="successNewCta">Start a new request</template>
+</section>

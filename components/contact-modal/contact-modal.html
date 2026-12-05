@@ -1,0 +1,31 @@
+<!-- ======================================================================
+     COMPONENT: Contact Modal  (bbsr-contact-modal)
+     Opened from the header's "Contact us" button. Email, phone and website.
+     Files: contact-modal.html / contact-modal.css / contact-modal.js
+     Variant: each row is a "contact link" item (multifield candidate:
+     icon + label + value + href).
+     ====================================================================== -->
+<div class="bbsr-modal bbsr-contact-modal" id="bbsr-contact-modal" data-cmp-is="bbsr-contact-modal" role="dialog" aria-modal="true" aria-labelledby="bbsr-contact-modal-title" hidden>
+  <!-- AEM DIALOG FIELD: Close Button Accessible Label (Text) - aria-label -->
+  <button class="bbsr-modal__close" id="bbsr-contact-modal-close" type="button" aria-label="Close contact details">✕</button>
+  <div class="bbsr-modal__card" id="bbsr-contact-modal-card">
+    <!-- AEM DIALOG FIELD: Title (Text) -->
+    <h2 class="bbsr-modal__title" id="bbsr-contact-modal-title">Contact us</h2>
+    <!-- AEM DIALOG FIELD: Intro (Text) -->
+    <p class="bbsr-modal__intro">We’re happy to help with your sample request.</p>
+
+    <!-- AEM DIALOG FIELD: Email - Address (Email; used for both the mailto: link and the displayed value) -->
+    <!-- AEM DIALOG FIELD: Email - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="mailto:samples.au@bbraun.com"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small class="bbsr-contact-modal__label">Email</small><b class="bbsr-contact-modal__value">samples.au@bbraun.com</b></span></a>
+
+    <!-- AEM DIALOG FIELD: Phone - Number for the tel: link (Text, digits only) -->
+    <!-- AEM DIALOG FIELD: Phone - Display Number (Text) -->
+    <!-- AEM DIALOG FIELD: Phone - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="tel:1800172182"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small class="bbsr-contact-modal__label">Phone</small><b class="bbsr-contact-modal__value">1800 172 182</b></span></a>
+
+    <!-- AEM DIALOG FIELD: Website - URL (Link / pathfield; external, opens in new tab) -->
+    <!-- AEM DIALOG FIELD: Website - Display Text (Text) -->
+    <!-- AEM DIALOG FIELD: Website - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="https://www.bbraun.com.au" target="_blank" rel="noopener"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><small class="bbsr-contact-modal__label">Website</small><b class="bbsr-contact-modal__value">www.bbraun.com.au</b></span></a>
+  </div>
+</div>

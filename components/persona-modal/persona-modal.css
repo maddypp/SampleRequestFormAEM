@@ -1,0 +1,8 @@
+/* ==========================================================================
+   Persona modal  (.bbsr-persona-modal)  - asks "who are you ordering for?"
+   at checkout if the visitor skipped the hero. Built on .bbsr-modal (base.css).
+   ========================================================================== */
+.bbsr-persona-modal__option{display:block;width:100%;text-align:left;font:inherit;background:var(--bbsr-card);border:2px solid var(--bbsr-line);border-radius:16px;padding:16px 18px;margin-top:12px;cursor:pointer;color:inherit}
+.bbsr-persona-modal__option-title{display:block;font-size:1.05rem}
+.bbsr-persona-modal__option-text{display:block;color:var(--bbsr-muted);margin-top:2px}
+.bbsr-persona-modal__option:hover,.bbsr-persona-modal__option:focus-visible{border-color:var(--bbsr-teal);background:var(--bbsr-teal-soft);outline:none}

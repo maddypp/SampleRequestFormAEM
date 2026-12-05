@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample request – AEM reference page</title>
+<!--
+  REFERENCE PAGE - assembled from components/*/*.html by tools/build-reference-page.mjs.
+  Do not edit index.html by hand: edit the component partials and re-run the script.
+  It exists so the AEM/MuleSoft team can open the working page from disk and
+  see every component in context. In AEM, this file is replaced by the page
+  template + the components below.
+-->
+
+<!-- clientlib-base (category suggestion: bbsr.base) -->
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/tokens.css">
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/fonts.css">
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/base.css">
+<!-- component CSS (category suggestion: bbsr.components) -->
+<link rel="stylesheet" href="components/header/header.css">
+<link rel="stylesheet" href="components/product-search/product-search.css">
+<link rel="stylesheet" href="components/back-nav/back-nav.css">
+<link rel="stylesheet" href="components/persona-hero/persona-hero.css">
+<link rel="stylesheet" href="components/category-picker/category-picker.css">
+<link rel="stylesheet" href="components/product-filter/product-filter.css">
+<link rel="stylesheet" href="components/product-grid/product-grid.css">
+<link rel="stylesheet" href="components/product-detail/product-detail.css">
+<link rel="stylesheet" href="components/cart-drawer/cart-drawer.css">
+<link rel="stylesheet" href="components/checkout/checkout.css">
+<link rel="stylesheet" href="components/persona-modal/persona-modal.css">
+<link rel="stylesheet" href="components/contact-modal/contact-modal.css">
+
+<!-- page-level styles for this reference page only (the AEM page template owns <body>) -->
+<style>body{margin:0;background:#f7f4ee}</style>
+
+<!--
+  Runtime config. AEM: render this from a context-aware config / page policy.
+  MULESOFT: fill in the endpoint URLs to switch each integration on.
+  Empty endpoint = built-in fallback (catalogue snapshot, demo submit, OpenStreetMap addresses).
+-->
+<script>
+window.BBSR_CONFIG = {
+  /* relative here so photos load when this file is opened from disk.
+     In AEM leave it out (default /content/dam/bbraun-sample-request) */
+  damRoot: 'content/dam/bbraun-sample-request',
+  endpoints: {
+    catalog: '',          // GET  -> { rows: [...] }
+    sampleRequest: '',    // POST -> { reference, status }
+    addressSuggest: '',   // GET  ?q=  -> { suggestions: [...] }
+    addressDetails: ''    // GET  .../{id} -> { street, suburb, state, postcode }
+  }
+};
+</script>
+</head>
+<body>
+
+<!-- ======================================================================
+     APP ROOT  (bbsr-app)
+     Scopes all tokens/styles (.bbsr) and marks where the components live.
+     AEM: a layout container / page component renders this wrapper.
+     ====================================================================== -->
+<div class="bbsr" data-cmp-is="bbsr-app">
+
+<!-- ======================================================================
+     COMPONENT: Header  (bbsr-header)
+     Sticky top bar. One per page.
+     Files: header.html / header.css / header.js
+     Contains: title, Product Search (embedded component), persona pill,
+     "Contact us" button, cart button.
+     ====================================================================== -->
+<header class="bbsr-header" id="bbsr-header" data-cmp-is="bbsr-header">
+  <!-- AEM DIALOG FIELD: Header Title (Text) -->
+  <span class="bbsr-header__title">Sample request</span>
+
+  <!-- AEM: embed the "product-search" component here (data-sly-resource) -->
+  <!-- ======================================================================
+     COMPONENT: Product Search  (bbsr-product-search)
+     Search box + results listbox. Embedded in the Header.
+     Files: product-search.html / product-search.css / product-search.js
+
+     MULESOFT INTEGRATION (optional): search runs client-side over the product
+     catalogue loaded from the MuleSoft catalog endpoint (see HANDOFF.md, "Catalog").
+     No separate search endpoint is needed today. If one is added later, swap
+     BBSR.catalog.search() in catalog.js; this markup does not change.
+       Input : the text typed here (product name, type or product code)
+       Output: list of products, each optionally with the matching variant
+       UI states: results list / "no results" message / "+N more" hint (see below)
+     ====================================================================== -->
+<div class="bbsr-search" id="bbsr-search" role="search" data-cmp-is="bbsr-product-search">
+  <svg class="bbsr-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <!-- AEM DIALOG FIELD: Search Placeholder (Text) -->
+  <!-- AEM DIALOG FIELD: Search Accessible Label (Text) - aria-label -->
+  <!-- DYNAMIC DATA: search input. Triggers BBSR.catalog.search() on every keystroke -->
+  <input class="bbsr-search__input" id="bbsr-search-input" type="search" placeholder="Search products or codes" aria-label="Search products" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="bbsr-search-results" aria-autocomplete="list">
+  <!-- DYNAMIC DATA: results list, rendered by product-search.js -->
+  <ul class="bbsr-search__results" id="bbsr-search-results" role="listbox" aria-label="Search results" hidden></ul>
+  <span class="bbsr-u-sr-only" id="bbsr-search-live" aria-live="polite"></span>
+
+  <!-- AEM DIALOG FIELD: No Results Message (Text) - {query} is replaced with what the visitor typed -->
+  <template data-bbsr-copy="noResults">No products found for “{query}”. Try a product name or code.</template>
+  <!-- AEM DIALOG FIELD: More Results Hint (Text) - {count} is replaced with the number of hidden results -->
+  <template data-bbsr-copy="moreResults">+{count} more. Keep typing to narrow the results.</template>
+</div>
+
+  <!-- Persona pill: hidden until the visitor picks who they are ordering for. Clicking it returns to the hero. -->
+  <!-- AEM DIALOG FIELD: Persona Pill Tooltip (Text) - the title attribute below -->
+  <button class="bbsr-pill bbsr-header__persona" id="bbsr-persona-pill" type="button" title="Change who you are ordering for" hidden>
+    <!-- AEM DIALOG FIELD: Persona Pill Prefix (Text) -->
+    <span class="bbsr-header__persona-prefix">Ordering as </span>
+    <!-- DYNAMIC DATA: persona label, filled by header.js from the templates below -->
+    <b class="bbsr-pill__value" id="bbsr-persona-pill-text"></b>
+    <!-- AEM DIALOG FIELD: Persona Pill Change Label (Text) -->
+    <span class="bbsr-header__persona-change"> · change</span>
+  </button>
+
+  <!-- AEM DIALOG FIELD: Contact Button Label (Text) - opens the Contact modal -->
+  <button class="bbsr-pill" id="bbsr-contact-open" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Contact us</button>
+
+  <!-- AEM DIALOG FIELD: Cart Button Label (Text) - opens the Cart drawer -->
+  <button class="bbsr-pill bbsr-pill--primary" id="bbsr-cart-open" type="button">Your cart
+    <!-- DYNAMIC DATA: number of samples in the cart (client-side state) -->
+    <b class="bbsr-pill__value" id="bbsr-cart-count">0</b></button>
+
+  <!-- AEM DIALOG FIELD: Persona Label - Clinician (Text) -->
+  <template data-bbsr-copy="personaClinician">Nurse (hospital)</template>
+  <!-- AEM DIALOG FIELD: Persona Label - Individual (Text) -->
+  <template data-bbsr-copy="personaIndividual">Individual</template>
+</header>
+
+<!-- ======================================================================
+     COMPONENT: Back Navigation  (bbsr-back-nav)
+     Floating "Back" button under the header. Steps back one flow step
+     (any element with data-bbsr-flow-step, in page order), closes the
+     product detail, or leaves checkout. Hidden on the first step.
+     Files: back-nav.html / back-nav.css / back-nav.js
+     Label text is UI microcopy (i18n keys back.*), not a dialog field.
+     ====================================================================== -->
+<div class="bbsr-back-nav" id="bbsr-back-nav" data-cmp-is="bbsr-back-nav" hidden>
+  <button class="bbsr-back-nav__button" id="bbsr-back-nav-button" type="button">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="bbsr-back-nav__label">Back</span>
+  </button>
+</div>
+
+<!-- ======================================================================
+     COMPONENT: Persona Hero  (bbsr-persona-hero)  - flow step 1
+     Split hero: "ordering for a hospital" vs "ordering for myself".
+     Files: persona-hero.html / persona-hero.css / persona-hero.js
+     Variants (one per half): __option--clinician, __option--individual.
+     data-persona values are fixed codes read by JS ("nurse" | "individual");
+     authors edit the text and illustration only.
+     ====================================================================== -->
+<section class="bbsr-persona-hero" id="bbsr-persona-hero" data-cmp-is="bbsr-persona-hero" data-bbsr-flow-step aria-label="Who are you ordering for?">
+  <!-- AEM DIALOG FIELD: Hero Headline (Text) - also used as the section aria-label above -->
+  <div class="bbsr-persona-hero__title">Who are you ordering for?</div>
+
+  <!-- AEM DIALOG FIELD: Clinician Option - Accessible Label (Text) - aria-label -->
+  <button class="bbsr-persona-hero__option bbsr-persona-hero__option--clinician" type="button" data-persona="nurse" aria-label="I am a nurse ordering for a hospital">
+    <!-- AEM DIALOG FIELD: Clinician Option - Illustration (Image, optional). Default is this inline SVG; an authored DAM image (e.g. /content/dam/bbraun-sample-request/hero/clinician.svg) can replace it - keep class "bbsr-persona-hero__illustration" -->
+    <svg class="bbsr-persona-hero__illustration" viewBox="0 0 400 520" aria-hidden="true">
+      <circle cx="200" cy="270" r="190" fill="#fff" opacity=".35"/>
+      <path d="M62 520Q62 370 140 338L260 338Q338 370 338 520Z" fill="#0b7a6b"/>
+      <rect x="178" y="296" width="44" height="52" rx="12" fill="#e8bf9c"/>
+      <path d="M160 338L200 408L240 338Z" fill="#e8bf9c"/>
+      <path d="M160 338L200 408L172 340Z M240 338L200 408L228 340Z" fill="#075b50"/>
+      <ellipse cx="200" cy="244" rx="58" ry="68" fill="#e8bf9c"/>
+      <path d="M140 236Q138 166 200 164Q262 166 260 236Q244 200 200 200Q156 200 140 236Z" fill="#3a2a20"/>
+      <path d="M163 170L237 170L230 140L170 140Z" fill="#fff"/>
+      <path d="M200 146v18M191 155h18" stroke="#0b7a6b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="178" cy="248" r="5" fill="#2a1d16"/><circle cx="222" cy="248" r="5" fill="#2a1d16"/>
+      <path d="M180 280Q200 296 220 280" fill="none" stroke="#2a1d16" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 346Q146 440 200 450Q254 440 250 346" fill="none" stroke="#1c2f33" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="200" cy="456" r="13" fill="#9fb3b6" stroke="#1c2f33" stroke-width="4"/>
+      <rect x="262" y="404" width="48" height="28" rx="5" fill="#fff"/><rect x="270" y="412" width="22" height="4" rx="2" fill="#0b7a6b"/><rect x="270" y="420" width="32" height="4" rx="2" fill="#a7ddd2"/>
+    </svg>
+    <span class="bbsr-persona-hero__label">
+      <!-- AEM DIALOG FIELD: Clinician Option - Heading (Text) -->
+      <h2 class="bbsr-persona-hero__heading">I’m ordering for a hospital</h2>
+      <!-- AEM DIALOG FIELD: Clinician Option - Subtext (Text) -->
+      <p class="bbsr-persona-hero__text">Shopping as a medical professional</p>
+      <!-- AEM DIALOG FIELD: Clinician Option - CTA Label (Text) -->
+      <span class="bbsr-persona-hero__cta">Start →</span>
+    </span>
+  </button>
+
+  <!-- AEM DIALOG FIELD: Individual Option - Accessible Label (Text) - aria-label -->
+  <button class="bbsr-persona-hero__option bbsr-persona-hero__option--individual" type="button" data-persona="individual" aria-label="I am an individual ordering for myself">
+    <!-- AEM DIALOG FIELD: Individual Option - Illustration (Image, optional). Default is this inline SVG; an authored DAM image (e.g. /content/dam/bbraun-sample-request/hero/individual.svg) can replace it - keep class "bbsr-persona-hero__illustration" -->
+    <svg class="bbsr-persona-hero__illustration" viewBox="0 0 400 520" aria-hidden="true">
+      <circle cx="200" cy="270" r="190" fill="#fff" opacity=".35"/>
+      <path d="M58 520Q58 372 138 340L262 340Q342 372 342 520Z" fill="#e07a5f"/>
+      <path d="M160 340Q200 380 240 340L240 322L160 322Z" fill="#c9624a"/>
+      <rect x="178" y="298" width="44" height="50" rx="12" fill="#c98f6b"/>
+      <ellipse cx="200" cy="246" rx="56" ry="66" fill="#c98f6b"/>
+      <path d="M142 238Q136 168 200 166Q264 168 258 238Q246 196 200 196Q154 196 142 238Z" fill="#2a1d16"/>
+      <circle cx="200" cy="150" r="30" fill="#2a1d16"/>
+      <circle cx="178" cy="250" r="5" fill="#2a1d16"/><circle cx="222" cy="250" r="5" fill="#2a1d16"/>
+      <path d="M182 282Q200 296 218 282" fill="none" stroke="#2a1d16" stroke-width="5" stroke-linecap="round"/>
+      <path d="M262 380Q296 330 300 400" fill="none" stroke="#7a5a3c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M282 440Q324 330 336 440" fill="none" stroke="#7a5a3c" stroke-width="6" stroke-linecap="round"/>
+      <rect x="262" y="410" width="100" height="110" rx="10" fill="#e9d3b4" stroke="#7a5a3c" stroke-width="4"/>
+      <path d="M290 450h44M290 470h28" stroke="#c9a77c" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <span class="bbsr-persona-hero__label">
+      <!-- AEM DIALOG FIELD: Individual Option - Heading (Text) -->
+      <h2 class="bbsr-persona-hero__heading">I’m ordering for myself</h2>
+      <!-- AEM DIALOG FIELD: Individual Option - Subtext (Text) -->
+      <p class="bbsr-persona-hero__text">Shopping as an individual</p>
+      <!-- AEM DIALOG FIELD: Individual Option - CTA Label (Text) -->
+      <span class="bbsr-persona-hero__cta">Start →</span>
+    </span>
+  </button>
+</section>
+
+<!-- ======================================================================
+     COMPONENT: Category Picker  (bbsr-category-picker)  - flow step 2
+     Two large option cards: Ostomy / Continence.
+     Files: category-picker.html / category-picker.css / category-picker.js
+     data-cat values are fixed codes that match the catalogue's business area
+     ("ostomy" | "continence"); authors edit the text and icons only.
+     ====================================================================== -->
+<section class="bbsr-step bbsr-category-picker" id="bbsr-category-picker" data-cmp-is="bbsr-category-picker" data-bbsr-flow-step hidden aria-labelledby="bbsr-category-picker-heading">
+  <!-- AEM DIALOG FIELD: Heading (Text) -->
+  <h2 class="bbsr-step__heading" id="bbsr-category-picker-heading">Are you shopping ostomy or continence?</h2>
+  <!-- DYNAMIC DATA: intro text, chosen by category-picker.js from the persona-specific templates below -->
+  <p class="bbsr-step__intro" id="bbsr-category-picker-intro"></p>
+
+  <div class="bbsr-category-picker__options">
+    <button class="bbsr-category-picker__option" type="button" data-cat="ostomy" aria-pressed="false">
+      <!-- AEM DIALOG FIELD: Ostomy Card - Icon (Image, optional; inline SVG by default) -->
+      <svg class="bbsr-category-picker__icon" viewBox="0 0 100 100" aria-hidden="true"><path d="M30 14Q50 4 70 14Q82 55 70 84Q50 96 30 84Q18 55 30 14Z" fill="#e6cdae" stroke="#7a5a3c" stroke-width="3"/><circle cx="50" cy="32" r="9" fill="#fff" stroke="#7a5a3c" stroke-width="3"/></svg>
+      <!-- AEM DIALOG FIELD: Ostomy Card - Title (Text) -->
+      <b class="bbsr-category-picker__option-title">Ostomy</b>
+      <!-- AEM DIALOG FIELD: Ostomy Card - Description (Text) -->
+      <span class="bbsr-category-picker__option-text">Pouches, baseplates and accessories</span>
+    </button>
+    <button class="bbsr-category-picker__option" type="button" data-cat="continence" aria-pressed="false">
+      <!-- AEM DIALOG FIELD: Continence Card - Icon (Image, optional; inline SVG by default) -->
+      <svg class="bbsr-category-picker__icon" viewBox="0 0 100 100" aria-hidden="true"><rect x="40" y="8" width="20" height="14" rx="4" fill="#6fb6c9"/><path d="M50 22v40" stroke="#6fb6c9" stroke-width="8" stroke-linecap="round"/><path d="M30 60h40v18Q50 96 30 78Z" fill="#cfe7ee" stroke="#4a8fa3" stroke-width="3"/></svg>
+      <!-- AEM DIALOG FIELD: Continence Card - Title (Text) -->
+      <b class="bbsr-category-picker__option-title">Continence</b>
+      <!-- AEM DIALOG FIELD: Continence Card - Description (Text) -->
+      <span class="bbsr-category-picker__option-text">Catheters, drainage bags and accessories</span>
+    </button>
+  </div>
+
+  <!-- AEM DIALOG FIELD: Intro - Clinician (Text) -->
+  <template data-bbsr-copy="introClinician">Choose the product area you are requesting samples for on behalf of your hospital or patients.</template>
+  <!-- AEM DIALOG FIELD: Intro - Individual (Text) -->
+  <template data-bbsr-copy="introIndividual">Choose the product area you are shopping for yourself.</template>
+  <!-- AEM DIALOG FIELD: Intro - Default, shown when the visitor arrives via search before choosing a persona (Text) -->
+  <template data-bbsr-copy="introDefault">Choose the product area you are requesting samples for.</template>
+</section>
+
+<!-- ======================================================================
+     COMPONENT: Product Filter  (bbsr-product-filter)  - flow step 3
+     Cascading dropdowns that narrow the catalogue:
+       Ostomy     : System -> Pouch type -> Coupling ring size (2-piece only)
+       Continence : Product type
+     Files: product-filter.html / product-filter.css / product-filter.js
+
+     DYNAMIC DATA: the dropdown OPTIONS come from the product catalogue
+     (MuleSoft catalog endpoint, see HANDOFF.md). Authors edit labels and
+     placeholders only; option values are catalogue data.
+     ====================================================================== -->
+<section class="bbsr-step bbsr-product-filter" id="bbsr-product-filter" data-cmp-is="bbsr-product-filter" data-bbsr-flow-step hidden aria-labelledby="bbsr-product-filter-heading">
+  <!-- AEM DIALOG FIELD: Heading - default (Text). Replaced by the ostomy/continence heading once a category is chosen. -->
+  <h2 class="bbsr-step__heading" id="bbsr-product-filter-heading">Narrow it down</h2>
+  <!-- AEM DIALOG FIELD: Intro (Text) -->
+  <p class="bbsr-step__intro" id="bbsr-product-filter-intro">Tell us what you’re after and we’ll show matching products.</p>
+  <!-- DYNAMIC DATA: dropdowns rendered by product-filter.js from the catalogue -->
+  <div class="bbsr-product-filter__fields" id="bbsr-product-filter-fields"></div>
+
+  <!-- AEM DIALOG FIELD: Heading - Ostomy (Text) -->
+  <template data-bbsr-copy="headingOstomy">What kind of ostomy product?</template>
+  <!-- AEM DIALOG FIELD: Heading - Continence (Text) -->
+  <template data-bbsr-copy="headingContinence">What kind of continence product?</template>
+  <!-- AEM DIALOG FIELD: System - Label (Text) -->
+  <template data-bbsr-copy="systemLabel">System</template>
+  <!-- AEM DIALOG FIELD: System - Placeholder (Text) -->
+  <template data-bbsr-copy="systemPlaceholder">Choose a system</template>
+  <!-- AEM DIALOG FIELD: Pouch Type - Label (Text) -->
+  <template data-bbsr-copy="pouchTypeLabel">Pouch type</template>
+  <!-- AEM DIALOG FIELD: Pouch Type - Placeholder (Text) -->
+  <template data-bbsr-copy="pouchTypePlaceholder">Choose a pouch type</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Label (Text) -->
+  <template data-bbsr-copy="ringLabel">Coupling ring size</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Placeholder (Text) -->
+  <template data-bbsr-copy="ringPlaceholder">Choose a size</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Help Text (Text) -->
+  <template data-bbsr-copy="ringHint">Matching pouches and baseplates are shown together.</template>
+  <!-- AEM DIALOG FIELD: Continence Product Type - Label (Text) -->
+  <template data-bbsr-copy="continenceLabel">Product type</template>
+  <!-- AEM DIALOG FIELD: Continence Product Type - Placeholder (Text) -->
+  <template data-bbsr-copy="continencePlaceholder">What are you looking for?</template>
+</section>
+
+<!-- ======================================================================
+     COMPONENT: Product Grid  (bbsr-product-grid)  - flow step 4
+     "Card Grid" of products matching the filters. Clicking a card opens the
+     Product Detail component, which lives inside this section.
+     Files: product-grid.html / product-grid.css / product-grid.js
+
+     Sub-block: Product Card (.bbsr-product-card), rendered per product:
+       <button class="bbsr-product-card" data-fid="...">
+         <div class="bbsr-product-card__media"> photo or drawing </div>
+         <div class="bbsr-product-card__body">
+           <div class="bbsr-product-card__name">...</div>
+           <div class="bbsr-product-card__meta">3 options · 2 colours</div>
+         </div>
+       </button>
+     Grid variants:
+       - single list (1-piece, accessories, continence)
+       - two groups "<type> pouches" + "Matching baseplates" (2-piece systems)
+       - empty state (no matches)
+
+     DYNAMIC DATA: cards, counts and crumbs come from the product catalogue
+     (MuleSoft catalog endpoint). Card names/descriptions are catalogue data,
+     not dialog fields.
+     ====================================================================== -->
+<section class="bbsr-step bbsr-product-grid" id="bbsr-product-grid" data-cmp-is="bbsr-product-grid" data-bbsr-flow-step hidden aria-labelledby="bbsr-product-grid-heading">
+  <div class="bbsr-product-grid__list" id="bbsr-product-grid-list">
+    <!-- AEM DIALOG FIELD: Heading (Text) -->
+    <h2 class="bbsr-step__heading" id="bbsr-product-grid-heading">Available products</h2>
+    <!-- DYNAMIC DATA: match count, built from the "Match count" templates below -->
+    <p class="bbsr-step__intro" id="bbsr-product-grid-intro"></p>
+    <!-- DYNAMIC DATA: crumbs showing the current persona + filter choices -->
+    <div class="bbsr-crumbs" id="bbsr-product-grid-crumbs"></div>
+    <!-- DYNAMIC DATA: product cards, rendered by product-grid.js -->
+    <div id="bbsr-product-grid-cards"></div>
+  </div>
+
+  <!-- AEM: embed the "product-detail" component here (data-sly-resource) -->
+  <!-- ======================================================================
+     COMPONENT: Product Detail  (bbsr-product-detail)
+     Shown inside the Product Grid section when a card is clicked:
+     badge, name, description, links, variant table with "Order" buttons,
+     and a photo gallery (one photo per colour).
+     Files: product-detail.html / product-detail.css / product-detail.js
+
+     DYNAMIC DATA: product name, description, variants (code, description,
+     volume, size, colour, pack size), catalogue link and photos all come from
+     the product catalogue (MuleSoft catalog endpoint) + DAM photos.
+     Only the labels below are authorable.
+     ====================================================================== -->
+<div class="bbsr-product-detail" id="bbsr-product-detail" data-cmp-is="bbsr-product-detail" hidden>
+  <!-- DYNAMIC DATA: rendered by product-detail.js -->
+  <div class="bbsr-product-detail__mount"></div>
+
+  <!-- AEM DIALOG FIELD: Back Link Label (Text) -->
+  <template data-bbsr-copy="back">← Back to products</template>
+  <!-- AEM DIALOG FIELD: Free Sample Badge (Text) -->
+  <template data-bbsr-copy="badge">FREE sample</template>
+  <!-- AEM DIALOG FIELD: Catalogue Link Label (Text). The link URL itself is catalogue data (webShopUrl) and opens in a new tab. -->
+  <template data-bbsr-copy="productLink">View full product details ↗</template>
+  <!-- AEM DIALOG FIELD: Images Link Label (Text) - scrolls to the gallery -->
+  <template data-bbsr-copy="imagesLink">View product images ↓</template>
+  <!-- AEM DIALOG FIELD: Order Column Heading (Text) -->
+  <template data-bbsr-copy="orderColumn">FREE Sample</template>
+</div>
+
+  <!-- AEM DIALOG FIELD: Match Count - one product (Text, {count}) -->
+  <template data-bbsr-copy="matchOne">{count} product match. Tap one to choose colour and size.</template>
+  <!-- AEM DIALOG FIELD: Match Count - several products (Text, {count}) -->
+  <template data-bbsr-copy="matchMany">{count} products match. Tap one to choose colour and size.</template>
+  <!-- AEM DIALOG FIELD: Group Heading - Pouches (Text, {type} = chosen pouch type) -->
+  <template data-bbsr-copy="groupPouches">{type} pouches</template>
+  <!-- AEM DIALOG FIELD: Group Heading - Baseplates (Text) -->
+  <template data-bbsr-copy="groupBaseplates">Matching baseplates</template>
+  <!-- AEM DIALOG FIELD: Empty State - no pouches (Text) -->
+  <template data-bbsr-copy="emptyPouches">No pouches at this size.</template>
+  <!-- AEM DIALOG FIELD: Empty State - no baseplates (Text) -->
+  <template data-bbsr-copy="emptyBaseplates">No baseplates at this size.</template>
+  <!-- AEM DIALOG FIELD: Empty State - no matches (Text) -->
+  <template data-bbsr-copy="emptyAll">No products match these choices.</template>
+  <!-- AEM DIALOG FIELD: Crumb - Clinician (Text) -->
+  <template data-bbsr-copy="crumbClinician">Nurse</template>
+  <!-- AEM DIALOG FIELD: Crumb - Individual (Text) -->
+  <template data-bbsr-copy="crumbIndividual">Individual</template>
+</section>
+
+<!-- ======================================================================
+     COMPONENT: Checkout  (bbsr-checkout)  - "Form"
+     Sample request form + order summary + confirmation screen.
+     Not a flow step: when open, the app root gets .bbsr--checkout and every
+     flow step is hidden.
+     Files: checkout.html / checkout.css / checkout.js / address-autocomplete.js
+
+     Form variants (the form is rendered by checkout.js from state):
+       A. Individual                      -> PERSONAL_USE
+       B. Clinician, "Hospital ward stock"     -> WARD_STOCK
+       C. Clinician, "Patient discharge pack"  -> DISCHARGE_PACK   (same fields as B)
+       D. Clinician, "Send to my patient"      -> SEND_TO_PATIENT
+       + empty-cart state, + confirmation (success) state
+
+     ---------------------------------------------------------------------
+     MULESOFT INTEGRATION: SUBMIT SAMPLE REQUEST
+     Trigger : form submit -> client-side validation passes ->
+               BBSR.api.submitSampleRequest(payload)   (api-client.js)
+     Endpoint: POST BBSR_CONFIG.endpoints.sampleRequest
+               Content-Type: application/json, Idempotency-Key: <clientRequestId>
+     Required fields (client-side validated; MuleSoft should re-validate):
+       all     : items[] (>=1), consent.privacyPolicyAccepted = true
+       A       : requester.firstName, lastName, mobile, email, delivery.address
+       B / C   : requester.firstName, lastName, jobTitle, organisation, mobile, email, delivery.address
+       D       : requester.firstName, lastName, organisation,
+                 patient.fullName, patient.mobile, patient.email, delivery.address (patient's)
+       optional: requester.salutation, delivery.instructions (B/C), comments
+     Payload (example for B; full examples in /mulesoft/):
+       {
+         "clientRequestId": "SR-K3J9QX",
+         "submittedAt": "2026-12-04T05:07:00.000Z",
+         "locale": "en-AU",
+         "persona": "CLINICIAN",                       // CLINICIAN | INDIVIDUAL
+         "requestType": "WARD_STOCK",                  // WARD_STOCK | DISCHARGE_PACK | SEND_TO_PATIENT | PERSONAL_USE
+         "contactEmail": "jane.smith@hospital.com.au", // patient's email for SEND_TO_PATIENT
+         "requester": { "salutation": "MRS", "firstName": "Jane", "lastName": "Smith",
+                        "jobTitle": "Clinical Nurse Consultant", "organisation": "Royal North Shore Hospital",
+                        "mobile": "0412 345 678", "email": "jane.smith@hospital.com.au" },
+         "patient": null,
+         "delivery": { "recipient": "REQUESTER",
+                       "address": { "line1": "1 Reserve Rd", "suburb": "St Leonards", "state": "NSW", "postcode": "2065", "country": "AU" },
+                       "instructions": "Ward 5B, Level 3" },
+         "comments": null,
+         "items": [ { "productCode": "936415P", "productName": "Flexima 3S Base Plate", "colour": "Standard",
+                      "size": "45 mm coupling · Cut-to-fit 15–30 mm", "quantity": 1 } ],
+         "consent": { "marketingOptIn": true, "privacyPolicyAccepted": true },
+         "source": { "channel": "web", "pageUrl": "https://.../sample-request.html" }
+       }
+     Response:
+       2xx  { "reference": "SR-000123", "status": "RECEIVED" }   -> confirmation shows this reference
+       4xx  { "error": { "code": "VALIDATION_FAILED", "message": "...",
+                         "details": [ { "field": "requester.email", "message": "Enter a valid email address." } ] } }
+            -> field errors shown inline (see API_FIELD_MAP in checkout.js)
+       other errors / timeout / network -> "Submit error" message below, form stays filled
+     UI states:
+       idle       Submit enabled
+       submitting button disabled, label "Sending…", aria-busy="true"   (i18n checkout.sending)
+       success    confirmation screen (tick, reference, item count, delivery address)
+       error      red summary box at the top of the form with the Submit Error text, focus moved to it
+       demo       endpoint not configured: nothing sent, payload logged to the console,
+                  confirmation titled "Request ready (demo)"
+     Events: "bbsr:request-submitted" / "bbsr:request-failed" on document (analytics hooks)
+     ---------------------------------------------------------------------
+     MULESOFT INTEGRATION: ADDRESS AUTOCOMPLETE - see address-autocomplete.js
+     and HANDOFF.md. Delivery address inputs call it as the visitor types.
+     ====================================================================== -->
+<!-- AEM DIALOG FIELD: Section Accessible Label (Text) - aria-label -->
+<section class="bbsr-step bbsr-checkout" id="bbsr-checkout" data-cmp-is="bbsr-checkout" hidden aria-label="Checkout">
+  <!-- DYNAMIC DATA: form, summary and confirmation are rendered here by checkout.js -->
+  <div class="bbsr-checkout__mount"></div>
+
+  <!-- ---------- Form copy ---------- -->
+  <!-- AEM DIALOG FIELD: Form Title (Text) -->
+  <template data-bbsr-copy="title">Checkout</template>
+  <!-- AEM DIALOG FIELD: Intro - Clinician (Text) -->
+  <template data-bbsr-copy="introClinician">Request free samples for your hospital, ward or patient.</template>
+  <!-- AEM DIALOG FIELD: Intro - Individual (Text) -->
+  <template data-bbsr-copy="introIndividual">Request your free samples for personal use.</template>
+  <!-- AEM DIALOG FIELD: Required Fields Note (Text) -->
+  <template data-bbsr-copy="requiredNote">Fields marked with an asterisk are required.</template>
+  <!-- AEM DIALOG FIELD: Salutation Legend (Text) -->
+  <template data-bbsr-copy="salutationLegend">Salutation</template>
+  <!-- AEM DIALOG FIELD: Request Type Legend (Text) -->
+  <template data-bbsr-copy="requestTypeLegend">This request is for</template>
+  <!-- AEM DIALOG FIELD: Request Type Prompt - shown until an option is picked (Text) -->
+  <template data-bbsr-copy="requestTypePrompt">Choose an option above to continue.</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Clinician Details (Text) -->
+  <template data-bbsr-copy="headingClinician">Clinician details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Delivery Details (Text) -->
+  <template data-bbsr-copy="headingDelivery">Delivery details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Patient Details (Text) -->
+  <template data-bbsr-copy="headingPatient">Patient details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Patient Delivery Address (Text) -->
+  <template data-bbsr-copy="headingPatientAddress">Patient delivery address</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Your Details (Text) -->
+  <template data-bbsr-copy="headingYourDetails">Your details</template>
+  <!-- AEM DIALOG FIELD: Section Heading - Delivery Address (Text) -->
+  <template data-bbsr-copy="headingDeliveryAddress">Delivery address</template>
+
+  <!-- ---------- Consent + legal copy ---------- -->
+  <!-- AEM DIALOG FIELD: Marketing Permission Legend (Text) -->
+  <template data-bbsr-copy="marketingLegend">Marketing Permission</template>
+  <!-- AEM DIALOG FIELD: Marketing Permission Checkbox Text (Text) -->
+  <template data-bbsr-copy="marketingText">Yes, I would like to receive additional information about relevant therapies, products, solutions or events from B. Braun and its contracted distribution partners in future.</template>
+  <!-- AEM DIALOG FIELD: Responsible Organisation Heading (Text) -->
+  <template data-bbsr-copy="responsibleHeading">B. Braun Australia is the responsible organisation</template>
+  <!-- AEM DIALOG FIELD: Privacy Statement (Rich Text). Contains the Privacy Policy link: -->
+  <!-- AEM DIALOG FIELD: Privacy Policy Link (Link / pathfield; external, opens in new tab) - currently https://www.bbraun.com.au/en/privacy-policy.html -->
+  <template data-bbsr-copy="privacyText">The protection of the personal data of our customers is very important to us and we take it very seriously. Your personal data is subject to data protection and the collection and storage is subject to Australia Privacy Laws and our <a href="https://www.bbraun.com.au/en/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>. Under no circumstances will we pass on your personal data to third parties outside of the B. Braun Group or use or store them for any other purposes. Our staff has been trained to handle personal data and is obliged to comply with the data protection regulations.</template>
+  <!-- AEM DIALOG FIELD: Data Protection Legend (Text) -->
+  <template data-bbsr-copy="dataProtectionLegend">Data Protection</template>
+  <!-- AEM DIALOG FIELD: Data Protection Checkbox Text (Text) -->
+  <template data-bbsr-copy="dataProtectionText">I have read the data protection policy and agree with processing of my personal data according to the data protection policy. I can cancel this approval at any time.</template>
+
+  <!-- ---------- Buttons ---------- -->
+  <!-- AEM DIALOG FIELD: Back CTA Label (Text) -->
+  <template data-bbsr-copy="backCta">Back</template>
+  <!-- AEM DIALOG FIELD: Submit CTA Label (Text) -->
+  <template data-bbsr-copy="submitCta">Submit request</template>
+
+  <!-- ---------- Order summary ---------- -->
+  <!-- AEM DIALOG FIELD: Summary Title (Text) -->
+  <template data-bbsr-copy="summaryTitle">Your cart</template>
+  <!-- AEM DIALOG FIELD: Summary Free-of-charge Line (Text) -->
+  <template data-bbsr-copy="summaryFree">All samples are free of charge.</template>
+  <!-- AEM DIALOG FIELD: Summary Empty Message (Text) -->
+  <template data-bbsr-copy="summaryEmpty">Nothing selected.</template>
+  <!-- AEM DIALOG FIELD: Summary "Add more" Link Label (Text) -->
+  <template data-bbsr-copy="summaryAddMore">+ Add more products</template>
+  <!-- AEM DIALOG FIELD: Empty Cart Message (Text) -->
+  <template data-bbsr-copy="emptyCart">Your cart is empty.</template>
+  <!-- AEM DIALOG FIELD: Empty Cart CTA Label (Text) -->
+  <template data-bbsr-copy="emptyCartCta">Choose products</template>
+
+  <!-- ---------- Submission states ---------- -->
+  <!-- AEM DIALOG FIELD: Submit Error Message (Text). {detail} becomes " (ERROR_CODE)" or nothing. -->
+  <template data-bbsr-copy="errorSubmit">Sorry, we couldn’t send your request{detail}. Please check your connection and try again, or use Contact us.</template>
+  <!-- AEM DIALOG FIELD: Confirmation Title (Text) -->
+  <template data-bbsr-copy="successTitle">Request submitted</template>
+  <!-- AEM DIALOG FIELD: Confirmation Reference Line (Rich Text, {reference} = request reference from MuleSoft) -->
+  <template data-bbsr-copy="successReference">Reference <b>{reference}</b>.</template>
+  <!-- AEM DIALOG FIELD: Confirmation Message (Text) -->
+  <template data-bbsr-copy="successText">Your request has been sent to B. Braun Australia.</template>
+  <!-- AEM DIALOG FIELD: Confirmation "Samples" Label (Text) -->
+  <template data-bbsr-copy="successSamplesLabel">Samples</template>
+  <!-- AEM DIALOG FIELD: Confirmation "Deliver to" Label (Text) -->
+  <template data-bbsr-copy="successDeliverLabel">Deliver to</template>
+  <!-- AEM DIALOG FIELD: Confirmation New Request CTA Label (Text) -->
+  <template data-bbsr-copy="successNewCta">Start a new request</template>
+</section>
+
+<!-- ======================================================================
+     COMPONENT: Cart Drawer  (bbsr-cart-drawer)
+     Slide-in panel listing the chosen samples, opened from the header's cart
+     button. "Checkout" opens the Checkout component.
+     Files: cart-drawer.html / cart-drawer.css / cart-drawer.js
+
+     DYNAMIC DATA: cart lines come from client-side state (BBSR.cart), which
+     holds catalogue products chosen on the detail view. Nothing is sent to
+     MuleSoft until checkout is submitted.
+     ====================================================================== -->
+<div class="bbsr-cart-drawer" id="bbsr-cart-drawer" data-cmp-is="bbsr-cart-drawer">
+  <!-- DYNAMIC DATA: drawer is rendered here by cart-drawer.js when opened -->
+  <div class="bbsr-cart-drawer__mount"></div>
+
+  <!-- AEM DIALOG FIELD: Drawer Title (Text) - also the dialog's aria-label -->
+  <template data-bbsr-copy="title">Your cart</template>
+  <!-- AEM DIALOG FIELD: Subtitle - Clinician (Text) -->
+  <template data-bbsr-copy="subtitleClinician">Samples for your hospital or patients</template>
+  <!-- AEM DIALOG FIELD: Subtitle - Individual (Text) -->
+  <template data-bbsr-copy="subtitleIndividual">Samples for yourself</template>
+  <!-- AEM DIALOG FIELD: Subtitle - no persona chosen yet (Text) -->
+  <template data-bbsr-copy="subtitleDefault">Samples</template>
+  <!-- AEM DIALOG FIELD: Empty Cart Message (Text) -->
+  <template data-bbsr-copy="empty">Nothing added yet.</template>
+  <!-- AEM DIALOG FIELD: Checkout CTA Label (Text) -->
+  <template data-bbsr-copy="checkoutCta">Checkout</template>
+</div>
+
+<!-- ======================================================================
+     COMPONENT: Persona Modal  (bbsr-persona-modal)
+     Opens at checkout if the visitor never chose a persona in the hero
+     (e.g. they arrived via search). Choosing an option continues to checkout.
+     Files: persona-modal.html / persona-modal.css / persona-modal.js
+     data-who values are fixed codes ("nurse" | "individual").
+     ====================================================================== -->
+<div class="bbsr-modal bbsr-persona-modal" id="bbsr-persona-modal" data-cmp-is="bbsr-persona-modal" role="dialog" aria-modal="true" aria-labelledby="bbsr-persona-modal-title" hidden>
+  <!-- AEM DIALOG FIELD: Close Button Accessible Label (Text) - aria-label -->
+  <button class="bbsr-modal__close" id="bbsr-persona-modal-close" type="button" aria-label="Close">✕</button>
+  <div class="bbsr-modal__card">
+    <!-- AEM DIALOG FIELD: Title (Text) -->
+    <h2 class="bbsr-modal__title" id="bbsr-persona-modal-title">Who are you ordering for?</h2>
+    <!-- AEM DIALOG FIELD: Intro (Text) -->
+    <p class="bbsr-modal__intro">Tell us before checkout so we can show the right form.</p>
+    <button class="bbsr-persona-modal__option" type="button" data-who="nurse">
+      <!-- AEM DIALOG FIELD: Clinician Option - Title (Text) -->
+      <b class="bbsr-persona-modal__option-title">I’m a clinician ordering for a hospital</b>
+      <!-- AEM DIALOG FIELD: Clinician Option - Description (Text) -->
+      <small class="bbsr-persona-modal__option-text">Ward stock, patient discharge packs or sending to a patient</small>
+    </button>
+    <button class="bbsr-persona-modal__option" type="button" data-who="individual">
+      <!-- AEM DIALOG FIELD: Individual Option - Title (Text) -->
+      <b class="bbsr-persona-modal__option-title">I’m ordering for myself</b>
+      <!-- AEM DIALOG FIELD: Individual Option - Description (Text) -->
+      <small class="bbsr-persona-modal__option-text">Personal use</small>
+    </button>
+  </div>
+</div>
+
+<!-- ======================================================================
+     COMPONENT: Contact Modal  (bbsr-contact-modal)
+     Opened from the header's "Contact us" button. Email, phone and website.
+     Files: contact-modal.html / contact-modal.css / contact-modal.js
+     Variant: each row is a "contact link" item (multifield candidate:
+     icon + label + value + href).
+     ====================================================================== -->
+<div class="bbsr-modal bbsr-contact-modal" id="bbsr-contact-modal" data-cmp-is="bbsr-contact-modal" role="dialog" aria-modal="true" aria-labelledby="bbsr-contact-modal-title" hidden>
+  <!-- AEM DIALOG FIELD: Close Button Accessible Label (Text) - aria-label -->
+  <button class="bbsr-modal__close" id="bbsr-contact-modal-close" type="button" aria-label="Close contact details">✕</button>
+  <div class="bbsr-modal__card" id="bbsr-contact-modal-card">
+    <!-- AEM DIALOG FIELD: Title (Text) -->
+    <h2 class="bbsr-modal__title" id="bbsr-contact-modal-title">Contact us</h2>
+    <!-- AEM DIALOG FIELD: Intro (Text) -->
+    <p class="bbsr-modal__intro">We’re happy to help with your sample request.</p>
+
+    <!-- AEM DIALOG FIELD: Email - Address (Email; used for both the mailto: link and the displayed value) -->
+    <!-- AEM DIALOG FIELD: Email - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="mailto:samples.au@bbraun.com"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small class="bbsr-contact-modal__label">Email</small><b class="bbsr-contact-modal__value">samples.au@bbraun.com</b></span></a>
+
+    <!-- AEM DIALOG FIELD: Phone - Number for the tel: link (Text, digits only) -->
+    <!-- AEM DIALOG FIELD: Phone - Display Number (Text) -->
+    <!-- AEM DIALOG FIELD: Phone - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="tel:1800172182"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6.5 3.5h3l1.5 4-2 1.5a11 11 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2 2A16 16 0 0 1 4.5 5.5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span><span><small class="bbsr-contact-modal__label">Phone</small><b class="bbsr-contact-modal__value">1800 172 182</b></span></a>
+
+    <!-- AEM DIALOG FIELD: Website - URL (Link / pathfield; external, opens in new tab) -->
+    <!-- AEM DIALOG FIELD: Website - Display Text (Text) -->
+    <!-- AEM DIALOG FIELD: Website - Label (Text) -->
+    <a class="bbsr-contact-modal__row" href="https://www.bbraun.com.au" target="_blank" rel="noopener"><span class="bbsr-contact-modal__icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="2"/></svg></span><span><small class="bbsr-contact-modal__label">Website</small><b class="bbsr-contact-modal__value">www.bbraun.com.au</b></span></a>
+  </div>
+</div>
+
+</div>
+
+<!-- clientlib-base -->
+<script src="clientlibs/clientlib-base/js/core.js"></script>
+<script src="clientlibs/clientlib-base/js/i18n.js"></script>
+<!-- clientlib-integration (all MuleSoft calls) -->
+<script src="clientlibs/clientlib-integration/js/api-client.js"></script>
+<!-- clientlib-catalog -->
+<script src="clientlibs/clientlib-catalog/js/catalog-snapshot.js"></script>
+<script src="clientlibs/clientlib-catalog/js/catalog.js"></script>
+<script src="clientlibs/clientlib-catalog/js/product-media.js"></script>
+<!-- component JS (order matters only for event listener order) -->
+<script src="components/header/header.js"></script>
+<script src="components/product-search/product-search.js"></script>
+<script src="components/back-nav/back-nav.js"></script>
+<script src="components/persona-hero/persona-hero.js"></script>
+<script src="components/category-picker/category-picker.js"></script>
+<script src="components/product-filter/product-filter.js"></script>
+<script src="components/product-grid/product-grid.js"></script>
+<script src="components/product-detail/product-detail.js"></script>
+<script src="components/cart-drawer/cart-drawer.js"></script>
+<script src="components/checkout/address-autocomplete.js"></script>
+<script src="components/checkout/checkout.js"></script>
+<script src="components/persona-modal/persona-modal.js"></script>
+<script src="components/contact-modal/contact-modal.js"></script>
+</body>
+</html>

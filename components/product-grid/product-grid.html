@@ -1,0 +1,57 @@
+<!-- ======================================================================
+     COMPONENT: Product Grid  (bbsr-product-grid)  - flow step 4
+     "Card Grid" of products matching the filters. Clicking a card opens the
+     Product Detail component, which lives inside this section.
+     Files: product-grid.html / product-grid.css / product-grid.js
+
+     Sub-block: Product Card (.bbsr-product-card), rendered per product:
+       <button class="bbsr-product-card" data-fid="...">
+         <div class="bbsr-product-card__media"> photo or drawing </div>
+         <div class="bbsr-product-card__body">
+           <div class="bbsr-product-card__name">...</div>
+           <div class="bbsr-product-card__meta">3 options · 2 colours</div>
+         </div>
+       </button>
+     Grid variants:
+       - single list (1-piece, accessories, continence)
+       - two groups "<type> pouches" + "Matching baseplates" (2-piece systems)
+       - empty state (no matches)
+
+     DYNAMIC DATA: cards, counts and crumbs come from the product catalogue
+     (MuleSoft catalog endpoint). Card names/descriptions are catalogue data,
+     not dialog fields.
+     ====================================================================== -->
+<section class="bbsr-step bbsr-product-grid" id="bbsr-product-grid" data-cmp-is="bbsr-product-grid" data-bbsr-flow-step hidden aria-labelledby="bbsr-product-grid-heading">
+  <div class="bbsr-product-grid__list" id="bbsr-product-grid-list">
+    <!-- AEM DIALOG FIELD: Heading (Text) -->
+    <h2 class="bbsr-step__heading" id="bbsr-product-grid-heading">Available products</h2>
+    <!-- DYNAMIC DATA: match count, built from the "Match count" templates below -->
+    <p class="bbsr-step__intro" id="bbsr-product-grid-intro"></p>
+    <!-- DYNAMIC DATA: crumbs showing the current persona + filter choices -->
+    <div class="bbsr-crumbs" id="bbsr-product-grid-crumbs"></div>
+    <!-- DYNAMIC DATA: product cards, rendered by product-grid.js -->
+    <div id="bbsr-product-grid-cards"></div>
+  </div>
+
+  <!-- AEM: embed the "product-detail" component here (data-sly-resource) -->
+  <!-- @include product-detail -->
+
+  <!-- AEM DIALOG FIELD: Match Count - one product (Text, {count}) -->
+  <template data-bbsr-copy="matchOne">{count} product match. Tap one to choose colour and size.</template>
+  <!-- AEM DIALOG FIELD: Match Count - several products (Text, {count}) -->
+  <template data-bbsr-copy="matchMany">{count} products match. Tap one to choose colour and size.</template>
+  <!-- AEM DIALOG FIELD: Group Heading - Pouches (Text, {type} = chosen pouch type) -->
+  <template data-bbsr-copy="groupPouches">{type} pouches</template>
+  <!-- AEM DIALOG FIELD: Group Heading - Baseplates (Text) -->
+  <template data-bbsr-copy="groupBaseplates">Matching baseplates</template>
+  <!-- AEM DIALOG FIELD: Empty State - no pouches (Text) -->
+  <template data-bbsr-copy="emptyPouches">No pouches at this size.</template>
+  <!-- AEM DIALOG FIELD: Empty State - no baseplates (Text) -->
+  <template data-bbsr-copy="emptyBaseplates">No baseplates at this size.</template>
+  <!-- AEM DIALOG FIELD: Empty State - no matches (Text) -->
+  <template data-bbsr-copy="emptyAll">No products match these choices.</template>
+  <!-- AEM DIALOG FIELD: Crumb - Clinician (Text) -->
+  <template data-bbsr-copy="crumbClinician">Nurse</template>
+  <!-- AEM DIALOG FIELD: Crumb - Individual (Text) -->
+  <template data-bbsr-copy="crumbIndividual">Individual</template>
+</section>

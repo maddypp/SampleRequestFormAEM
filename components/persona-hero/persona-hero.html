@@ -1,0 +1,69 @@
+<!-- ======================================================================
+     COMPONENT: Persona Hero  (bbsr-persona-hero)  - flow step 1
+     Split hero: "ordering for a hospital" vs "ordering for myself".
+     Files: persona-hero.html / persona-hero.css / persona-hero.js
+     Variants (one per half): __option--clinician, __option--individual.
+     data-persona values are fixed codes read by JS ("nurse" | "individual");
+     authors edit the text and illustration only.
+     ====================================================================== -->
+<section class="bbsr-persona-hero" id="bbsr-persona-hero" data-cmp-is="bbsr-persona-hero" data-bbsr-flow-step aria-label="Who are you ordering for?">
+  <!-- AEM DIALOG FIELD: Hero Headline (Text) - also used as the section aria-label above -->
+  <div class="bbsr-persona-hero__title">Who are you ordering for?</div>
+
+  <!-- AEM DIALOG FIELD: Clinician Option - Accessible Label (Text) - aria-label -->
+  <button class="bbsr-persona-hero__option bbsr-persona-hero__option--clinician" type="button" data-persona="nurse" aria-label="I am a nurse ordering for a hospital">
+    <!-- AEM DIALOG FIELD: Clinician Option - Illustration (Image, optional). Default is this inline SVG; an authored DAM image (e.g. /content/dam/bbraun-sample-request/hero/clinician.svg) can replace it - keep class "bbsr-persona-hero__illustration" -->
+    <svg class="bbsr-persona-hero__illustration" viewBox="0 0 400 520" aria-hidden="true">
+      <circle cx="200" cy="270" r="190" fill="#fff" opacity=".35"/>
+      <path d="M62 520Q62 370 140 338L260 338Q338 370 338 520Z" fill="#0b7a6b"/>
+      <rect x="178" y="296" width="44" height="52" rx="12" fill="#e8bf9c"/>
+      <path d="M160 338L200 408L240 338Z" fill="#e8bf9c"/>
+      <path d="M160 338L200 408L172 340Z M240 338L200 408L228 340Z" fill="#075b50"/>
+      <ellipse cx="200" cy="244" rx="58" ry="68" fill="#e8bf9c"/>
+      <path d="M140 236Q138 166 200 164Q262 166 260 236Q244 200 200 200Q156 200 140 236Z" fill="#3a2a20"/>
+      <path d="M163 170L237 170L230 140L170 140Z" fill="#fff"/>
+      <path d="M200 146v18M191 155h18" stroke="#0b7a6b" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="178" cy="248" r="5" fill="#2a1d16"/><circle cx="222" cy="248" r="5" fill="#2a1d16"/>
+      <path d="M180 280Q200 296 220 280" fill="none" stroke="#2a1d16" stroke-width="5" stroke-linecap="round"/>
+      <path d="M150 346Q146 440 200 450Q254 440 250 346" fill="none" stroke="#1c2f33" stroke-width="6" stroke-linecap="round"/>
+      <circle cx="200" cy="456" r="13" fill="#9fb3b6" stroke="#1c2f33" stroke-width="4"/>
+      <rect x="262" y="404" width="48" height="28" rx="5" fill="#fff"/><rect x="270" y="412" width="22" height="4" rx="2" fill="#0b7a6b"/><rect x="270" y="420" width="32" height="4" rx="2" fill="#a7ddd2"/>
+    </svg>
+    <span class="bbsr-persona-hero__label">
+      <!-- AEM DIALOG FIELD: Clinician Option - Heading (Text) -->
+      <h2 class="bbsr-persona-hero__heading">I’m ordering for a hospital</h2>
+      <!-- AEM DIALOG FIELD: Clinician Option - Subtext (Text) -->
+      <p class="bbsr-persona-hero__text">Shopping as a medical professional</p>
+      <!-- AEM DIALOG FIELD: Clinician Option - CTA Label (Text) -->
+      <span class="bbsr-persona-hero__cta">Start →</span>
+    </span>
+  </button>
+
+  <!-- AEM DIALOG FIELD: Individual Option - Accessible Label (Text) - aria-label -->
+  <button class="bbsr-persona-hero__option bbsr-persona-hero__option--individual" type="button" data-persona="individual" aria-label="I am an individual ordering for myself">
+    <!-- AEM DIALOG FIELD: Individual Option - Illustration (Image, optional). Default is this inline SVG; an authored DAM image (e.g. /content/dam/bbraun-sample-request/hero/individual.svg) can replace it - keep class "bbsr-persona-hero__illustration" -->
+    <svg class="bbsr-persona-hero__illustration" viewBox="0 0 400 520" aria-hidden="true">
+      <circle cx="200" cy="270" r="190" fill="#fff" opacity=".35"/>
+      <path d="M58 520Q58 372 138 340L262 340Q342 372 342 520Z" fill="#e07a5f"/>
+      <path d="M160 340Q200 380 240 340L240 322L160 322Z" fill="#c9624a"/>
+      <rect x="178" y="298" width="44" height="50" rx="12" fill="#c98f6b"/>
+      <ellipse cx="200" cy="246" rx="56" ry="66" fill="#c98f6b"/>
+      <path d="M142 238Q136 168 200 166Q264 168 258 238Q246 196 200 196Q154 196 142 238Z" fill="#2a1d16"/>
+      <circle cx="200" cy="150" r="30" fill="#2a1d16"/>
+      <circle cx="178" cy="250" r="5" fill="#2a1d16"/><circle cx="222" cy="250" r="5" fill="#2a1d16"/>
+      <path d="M182 282Q200 296 218 282" fill="none" stroke="#2a1d16" stroke-width="5" stroke-linecap="round"/>
+      <path d="M262 380Q296 330 300 400" fill="none" stroke="#7a5a3c" stroke-width="6" stroke-linecap="round"/>
+      <path d="M282 440Q324 330 336 440" fill="none" stroke="#7a5a3c" stroke-width="6" stroke-linecap="round"/>
+      <rect x="262" y="410" width="100" height="110" rx="10" fill="#e9d3b4" stroke="#7a5a3c" stroke-width="4"/>
+      <path d="M290 450h44M290 470h28" stroke="#c9a77c" stroke-width="5" stroke-linecap="round"/>
+    </svg>
+    <span class="bbsr-persona-hero__label">
+      <!-- AEM DIALOG FIELD: Individual Option - Heading (Text) -->
+      <h2 class="bbsr-persona-hero__heading">I’m ordering for myself</h2>
+      <!-- AEM DIALOG FIELD: Individual Option - Subtext (Text) -->
+      <p class="bbsr-persona-hero__text">Shopping as an individual</p>
+      <!-- AEM DIALOG FIELD: Individual Option - CTA Label (Text) -->
+      <span class="bbsr-persona-hero__cta">Start →</span>
+    </span>
+  </button>
+</section>

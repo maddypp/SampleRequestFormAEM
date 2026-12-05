@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample request – AEM reference page</title>
+<!--
+  REFERENCE PAGE - assembled from components/*/*.html by tools/build-reference-page.mjs.
+  Do not edit index.html by hand: edit the component partials and re-run the script.
+  It exists so the AEM/MuleSoft team can open the working page from disk and
+  see every component in context. In AEM, this file is replaced by the page
+  template + the components below.
+-->
+
+<!-- clientlib-base (category suggestion: bbsr.base) -->
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/tokens.css">
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/fonts.css">
+<link rel="stylesheet" href="clientlibs/clientlib-base/css/base.css">
+<!-- component CSS (category suggestion: bbsr.components) -->
+<link rel="stylesheet" href="components/header/header.css">
+<link rel="stylesheet" href="components/product-search/product-search.css">
+<link rel="stylesheet" href="components/back-nav/back-nav.css">
+<link rel="stylesheet" href="components/persona-hero/persona-hero.css">
+<link rel="stylesheet" href="components/category-picker/category-picker.css">
+<link rel="stylesheet" href="components/product-filter/product-filter.css">
+<link rel="stylesheet" href="components/product-grid/product-grid.css">
+<link rel="stylesheet" href="components/product-detail/product-detail.css">
+<link rel="stylesheet" href="components/cart-drawer/cart-drawer.css">
+<link rel="stylesheet" href="components/checkout/checkout.css">
+<link rel="stylesheet" href="components/persona-modal/persona-modal.css">
+<link rel="stylesheet" href="components/contact-modal/contact-modal.css">
+
+<!-- page-level styles for this reference page only (the AEM page template owns <body>) -->
+<style>body{margin:0;background:#f7f4ee}</style>
+
+<!--
+  Runtime config. AEM: render this from a context-aware config / page policy.
+  MULESOFT: fill in the endpoint URLs to switch each integration on.
+  Empty endpoint = built-in fallback (catalogue snapshot, demo submit, OpenStreetMap addresses).
+-->
+<script>
+window.BBSR_CONFIG = {
+  /* relative here so photos load when this file is opened from disk.
+     In AEM leave it out (default /content/dam/bbraun-sample-request) */
+  damRoot: 'content/dam/bbraun-sample-request',
+  endpoints: {
+    catalog: '',          // GET  -> { rows: [...] }
+    sampleRequest: '',    // POST -> { reference, status }
+    addressSuggest: '',   // GET  ?q=  -> { suggestions: [...] }
+    addressDetails: ''    // GET  .../{id} -> { street, suburb, state, postcode }
+  }
+};
+</script>
+</head>
+<body>
+
+<!-- ======================================================================
+     APP ROOT  (bbsr-app)
+     Scopes all tokens/styles (.bbsr) and marks where the components live.
+     AEM: a layout container / page component renders this wrapper.
+     ====================================================================== -->
+<div class="bbsr" data-cmp-is="bbsr-app">
+
+<!-- @include header -->
+
+<!-- @include back-nav -->
+
+<!-- @include persona-hero -->
+
+<!-- @include category-picker -->
+
+<!-- @include product-filter -->
+
+<!-- @include product-grid -->
+
+<!-- @include checkout -->
+
+<!-- @include cart-drawer -->
+
+<!-- @include persona-modal -->
+
+<!-- @include contact-modal -->
+
+</div>
+
+<!-- clientlib-base -->
+<script src="clientlibs/clientlib-base/js/core.js"></script>
+<script src="clientlibs/clientlib-base/js/i18n.js"></script>
+<!-- clientlib-integration (all MuleSoft calls) -->
+<script src="clientlibs/clientlib-integration/js/api-client.js"></script>
+<!-- clientlib-catalog -->
+<script src="clientlibs/clientlib-catalog/js/catalog-snapshot.js"></script>
+<script src="clientlibs/clientlib-catalog/js/catalog.js"></script>
+<script src="clientlibs/clientlib-catalog/js/product-media.js"></script>
+<!-- component JS (order matters only for event listener order) -->
+<script src="components/header/header.js"></script>
+<script src="components/product-search/product-search.js"></script>
+<script src="components/back-nav/back-nav.js"></script>
+<script src="components/persona-hero/persona-hero.js"></script>
+<script src="components/category-picker/category-picker.js"></script>
+<script src="components/product-filter/product-filter.js"></script>
+<script src="components/product-grid/product-grid.js"></script>
+<script src="components/product-detail/product-detail.js"></script>
+<script src="components/cart-drawer/cart-drawer.js"></script>
+<script src="components/checkout/address-autocomplete.js"></script>
+<script src="components/checkout/checkout.js"></script>
+<script src="components/persona-modal/persona-modal.js"></script>
+<script src="components/contact-modal/contact-modal.js"></script>
+</body>
+</html>

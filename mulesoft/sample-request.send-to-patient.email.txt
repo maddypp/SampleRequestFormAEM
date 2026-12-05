@@ -1,0 +1,22 @@
+New free sample request SR-7TQ2LM
+Request type: Send to my patient
+Ordering as: Clinician
+
+CLINICIAN
+Name: Mrs. Jane Smith
+Hospital / Clinic: Royal North Shore Hospital
+
+PATIENT
+Name: Alex Citizen
+Mobile: 0400 000 000
+Email: alex@example.com
+Delivery address: 1 Reserve Rd, St Leonards NSW 2065, Australia
+
+ADDITIONAL REQUEST
+Please include a sizing guide.
+
+SAMPLES (1)
+1. Cystofix SG Set INT BAL – Ch 10 (code 4450410)
+
+Marketing opt-in: Yes
+Submitted: 2026-12-04T05:07:00.000Z

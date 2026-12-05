@@ -1,0 +1,26 @@
+/* ==========================================================================
+   Persona hero  (.bbsr-persona-hero)  - split hero, step 1 of the flow.
+   Variants: .bbsr-persona-hero__option--clinician / --individual
+   ========================================================================== */
+.bbsr-persona-hero{display:grid;grid-template-columns:1fr 1fr;min-height:calc(100vh - 60px);position:relative;scroll-margin-top:62px}
+.bbsr-persona-hero__option{all:unset;box-sizing:border-box;cursor:pointer;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:28px 24px 44px;min-height:46vh;transition:filter .3s}
+.bbsr-persona-hero__option--clinician{background:linear-gradient(160deg,#cfece6,#a7ddd2)}
+.bbsr-persona-hero__option--individual{background:linear-gradient(160deg,#fde9e0,#f6cdbd)}
+.bbsr-persona-hero__option:focus-visible{outline:4px solid var(--bbsr-focus);outline-offset:-8px}
+.bbsr-persona-hero__illustration{width:min(60%,360px);height:auto;margin-bottom:-8px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.bbsr-persona-hero__option:hover .bbsr-persona-hero__illustration,.bbsr-persona-hero__option:focus-visible .bbsr-persona-hero__illustration{transform:translateY(-10px) scale(1.04)}
+.bbsr-persona-hero__label{position:relative;z-index:1;background:var(--bbsr-card);border-radius:var(--bbsr-radius);padding:16px 22px;box-shadow:var(--bbsr-shadow);max-width:380px;transition:transform .3s}
+.bbsr-persona-hero__option:hover .bbsr-persona-hero__label{transform:translateY(-4px)}
+.bbsr-persona-hero__heading{font-size:1.45rem;margin-bottom:4px}
+.bbsr-persona-hero__text{margin:0;color:var(--bbsr-muted);font-size:.95rem}
+.bbsr-persona-hero__cta{display:inline-block;margin-top:10px;font-weight:700;color:var(--bbsr-teal)}
+.bbsr-persona-hero__option--individual .bbsr-persona-hero__cta{color:#b4492d}
+.bbsr-persona-hero__title{position:absolute;left:50%;top:22px;transform:translateX(-50%);z-index:3;background:var(--bbsr-card);padding:10px 22px;border-radius:999px;box-shadow:var(--bbsr-shadow);font-family:var(--bbsr-font-heading);font-weight:700;text-align:center;white-space:nowrap}
+
+@media(max-width:760px){
+  .bbsr-persona-hero{grid-template-columns:1fr;min-height:0}
+  .bbsr-persona-hero__option{min-height:calc(50vh - 20px)}
+  .bbsr-persona-hero__illustration{width:min(42%,190px)}
+  .bbsr-persona-hero__title{display:none}
+}
+@media(max-width:700px){.bbsr-persona-hero{min-height:0;scroll-margin-top:108px}}

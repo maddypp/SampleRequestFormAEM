@@ -1,0 +1,19 @@
+/* ==========================================================================
+   Product grid  (.bbsr-product-grid)  - step 4: card grid of matching products.
+   Contains the Product Card block (.bbsr-product-card) and hosts the
+   Product Detail component in the same section.
+   ========================================================================== */
+.bbsr-product-grid{align-items:stretch;justify-content:flex-start;text-align:left;max-width:1120px;margin:0 auto;width:100%}
+.bbsr-product-grid .bbsr-step__heading,.bbsr-product-grid .bbsr-step__intro{text-align:left}
+.bbsr-product-grid__group-heading{font-family:var(--bbsr-font-heading);font-size:1.25rem;margin:26px 0 12px}
+.bbsr-product-grid__cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+
+/* ---- Product card ---- */
+.bbsr-product-card{all:unset;box-sizing:border-box;cursor:pointer;background:var(--bbsr-card);border:2px solid transparent;border-radius:var(--bbsr-radius);box-shadow:var(--bbsr-shadow);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s}
+.bbsr-product-card:hover,.bbsr-product-card:focus-visible{transform:translateY(-4px);border-color:var(--bbsr-teal)}
+.bbsr-product-card__media{aspect-ratio:1/1;background:linear-gradient(160deg,#eef6f4,#f8f1e7);display:grid;place-items:center}
+.bbsr-product-card__media svg{width:72%;height:72%}
+.bbsr-product-card__media .bbsr-product-media{width:88%;height:88%}
+.bbsr-product-card__body{padding:12px 14px 16px}
+.bbsr-product-card__name{font-weight:700;line-height:1.25}
+.bbsr-product-card__meta{color:var(--bbsr-muted);font-size:.82rem;margin-top:4px}

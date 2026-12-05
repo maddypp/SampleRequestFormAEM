@@ -1,0 +1,24 @@
+New free sample request SR-K3J9QX
+Request type: Hospital ward stock
+Ordering as: Clinician
+
+CLINICIAN
+Name: Mrs. Jane Smith
+Title: Clinical Nurse Consultant
+Hospital / Clinic: Royal North Shore Hospital
+Mobile: 0412 345 678
+Email: jane.smith@hospital.com.au
+
+DELIVERY
+Address: 1 Reserve Rd, St Leonards NSW 2065, Australia
+Special instructions: Ward 5B, Level 3
+
+ADDITIONAL REQUEST
+Please include a sizing guide.
+
+SAMPLES (2)
+1. Flexima 3S Base Plate – 45 mm coupling · Cut-to-fit 15–30 mm (code 936415P)
+2. Cystofix SG Set INT BAL – Ch 10 (code 4450410)
+
+Marketing opt-in: Yes
+Submitted: 2026-12-04T05:07:00.000Z

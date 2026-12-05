@@ -1,0 +1,40 @@
+<!-- ======================================================================
+     COMPONENT: Header  (bbsr-header)
+     Sticky top bar. One per page.
+     Files: header.html / header.css / header.js
+     Contains: title, Product Search (embedded component), persona pill,
+     "Contact us" button, cart button.
+     ====================================================================== -->
+<header class="bbsr-header" id="bbsr-header" data-cmp-is="bbsr-header">
+  <!-- AEM DIALOG FIELD: Header Title (Text) -->
+  <span class="bbsr-header__title">Sample request</span>
+
+  <!-- AEM: embed the "product-search" component here (data-sly-resource) -->
+  <!-- @include product-search -->
+
+  <!-- Persona pill: hidden until the visitor picks who they are ordering for. Clicking it returns to the hero. -->
+  <!-- AEM DIALOG FIELD: Persona Pill Tooltip (Text) - the title attribute below -->
+  <button class="bbsr-pill bbsr-header__persona" id="bbsr-persona-pill" type="button" title="Change who you are ordering for" hidden>
+    <!-- AEM DIALOG FIELD: Persona Pill Prefix (Text) -->
+    <span class="bbsr-header__persona-prefix">Ordering as </span>
+    <!-- DYNAMIC DATA: persona label, filled by header.js from the templates below -->
+    <b class="bbsr-pill__value" id="bbsr-persona-pill-text"></b>
+    <!-- AEM DIALOG FIELD: Persona Pill Change Label (Text) -->
+    <span class="bbsr-header__persona-change"> · change</span>
+  </button>
+
+  <!-- AEM DIALOG FIELD: Contact Button Label (Text) - opens the Contact modal -->
+  <button class="bbsr-pill" id="bbsr-contact-open" type="button" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 6.5L12 13l8.5-6.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    Contact us</button>
+
+  <!-- AEM DIALOG FIELD: Cart Button Label (Text) - opens the Cart drawer -->
+  <button class="bbsr-pill bbsr-pill--primary" id="bbsr-cart-open" type="button">Your cart
+    <!-- DYNAMIC DATA: number of samples in the cart (client-side state) -->
+    <b class="bbsr-pill__value" id="bbsr-cart-count">0</b></button>
+
+  <!-- AEM DIALOG FIELD: Persona Label - Clinician (Text) -->
+  <template data-bbsr-copy="personaClinician">Nurse (hospital)</template>
+  <!-- AEM DIALOG FIELD: Persona Label - Individual (Text) -->
+  <template data-bbsr-copy="personaIndividual">Individual</template>
+</header>

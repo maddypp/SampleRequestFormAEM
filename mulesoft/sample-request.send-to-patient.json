@@ -1,0 +1,51 @@
+{
+  "clientRequestId": "SR-7TQ2LM",
+  "submittedAt": "2026-12-04T05:07:00.000Z",
+  "locale": "en-AU",
+  "persona": "CLINICIAN",
+  "requestType": "SEND_TO_PATIENT",
+  "contactEmail": "alex@example.com",
+  "requester": {
+    "salutation": "MRS",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "jobTitle": null,
+    "organisation": "Royal North Shore Hospital",
+    "mobile": null,
+    "email": null
+  },
+  "patient": {
+    "fullName": "Alex Citizen",
+    "mobile": "0400 000 000",
+    "email": "alex@example.com"
+  },
+  "delivery": {
+    "recipient": "PATIENT",
+    "address": {
+      "line1": "1 Reserve Rd",
+      "suburb": "St Leonards",
+      "state": "NSW",
+      "postcode": "2065",
+      "country": "AU"
+    },
+    "instructions": null
+  },
+  "comments": "Please include a sizing guide.",
+  "items": [
+    {
+      "productCode": "4450410",
+      "productName": "Cystofix SG Set INT BAL",
+      "colour": "Standard",
+      "size": "Ch 10",
+      "quantity": 1
+    }
+  ],
+  "consent": {
+    "marketingOptIn": true,
+    "privacyPolicyAccepted": true
+  },
+  "source": {
+    "channel": "web",
+    "pageUrl": "https://www.bbraun.com.au/en/sample-request.html"
+  }
+}

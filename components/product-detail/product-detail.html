@@ -1,0 +1,27 @@
+<!-- ======================================================================
+     COMPONENT: Product Detail  (bbsr-product-detail)
+     Shown inside the Product Grid section when a card is clicked:
+     badge, name, description, links, variant table with "Order" buttons,
+     and a photo gallery (one photo per colour).
+     Files: product-detail.html / product-detail.css / product-detail.js
+
+     DYNAMIC DATA: product name, description, variants (code, description,
+     volume, size, colour, pack size), catalogue link and photos all come from
+     the product catalogue (MuleSoft catalog endpoint) + DAM photos.
+     Only the labels below are authorable.
+     ====================================================================== -->
+<div class="bbsr-product-detail" id="bbsr-product-detail" data-cmp-is="bbsr-product-detail" hidden>
+  <!-- DYNAMIC DATA: rendered by product-detail.js -->
+  <div class="bbsr-product-detail__mount"></div>
+
+  <!-- AEM DIALOG FIELD: Back Link Label (Text) -->
+  <template data-bbsr-copy="back">← Back to products</template>
+  <!-- AEM DIALOG FIELD: Free Sample Badge (Text) -->
+  <template data-bbsr-copy="badge">FREE sample</template>
+  <!-- AEM DIALOG FIELD: Catalogue Link Label (Text). The link URL itself is catalogue data (webShopUrl) and opens in a new tab. -->
+  <template data-bbsr-copy="productLink">View full product details ↗</template>
+  <!-- AEM DIALOG FIELD: Images Link Label (Text) - scrolls to the gallery -->
+  <template data-bbsr-copy="imagesLink">View product images ↓</template>
+  <!-- AEM DIALOG FIELD: Order Column Heading (Text) -->
+  <template data-bbsr-copy="orderColumn">FREE Sample</template>
+</div>

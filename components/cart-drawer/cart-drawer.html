@@ -1,0 +1,27 @@
+<!-- ======================================================================
+     COMPONENT: Cart Drawer  (bbsr-cart-drawer)
+     Slide-in panel listing the chosen samples, opened from the header's cart
+     button. "Checkout" opens the Checkout component.
+     Files: cart-drawer.html / cart-drawer.css / cart-drawer.js
+
+     DYNAMIC DATA: cart lines come from client-side state (BBSR.cart), which
+     holds catalogue products chosen on the detail view. Nothing is sent to
+     MuleSoft until checkout is submitted.
+     ====================================================================== -->
+<div class="bbsr-cart-drawer" id="bbsr-cart-drawer" data-cmp-is="bbsr-cart-drawer">
+  <!-- DYNAMIC DATA: drawer is rendered here by cart-drawer.js when opened -->
+  <div class="bbsr-cart-drawer__mount"></div>
+
+  <!-- AEM DIALOG FIELD: Drawer Title (Text) - also the dialog's aria-label -->
+  <template data-bbsr-copy="title">Your cart</template>
+  <!-- AEM DIALOG FIELD: Subtitle - Clinician (Text) -->
+  <template data-bbsr-copy="subtitleClinician">Samples for your hospital or patients</template>
+  <!-- AEM DIALOG FIELD: Subtitle - Individual (Text) -->
+  <template data-bbsr-copy="subtitleIndividual">Samples for yourself</template>
+  <!-- AEM DIALOG FIELD: Subtitle - no persona chosen yet (Text) -->
+  <template data-bbsr-copy="subtitleDefault">Samples</template>
+  <!-- AEM DIALOG FIELD: Empty Cart Message (Text) -->
+  <template data-bbsr-copy="empty">Nothing added yet.</template>
+  <!-- AEM DIALOG FIELD: Checkout CTA Label (Text) -->
+  <template data-bbsr-copy="checkoutCta">Checkout</template>
+</div>

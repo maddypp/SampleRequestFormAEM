@@ -1,0 +1,20 @@
+New free sample request SR-P4W8ZD
+Request type: Personal use
+Ordering as: Individual
+
+CUSTOMER
+Name: Neutral Sam Lee
+Mobile: 0411 111 111
+Email: sam@example.com
+
+DELIVERY
+Address: 1 Reserve Rd, St Leonards NSW 2065, Australia
+
+ADDITIONAL REQUEST
+Please include a sizing guide.
+
+SAMPLES (1)
+1. Flexima 3S Base Plate – 45 mm coupling · Cut-to-fit 15–30 mm (code 936415P)
+
+Marketing opt-in: Yes
+Submitted: 2026-12-04T05:07:00.000Z

@@ -1,0 +1,54 @@
+{
+  "clientRequestId": "SR-K3J9QX",
+  "submittedAt": "2026-12-04T05:07:00.000Z",
+  "locale": "en-AU",
+  "persona": "CLINICIAN",
+  "requestType": "WARD_STOCK",
+  "contactEmail": "jane.smith@hospital.com.au",
+  "requester": {
+    "salutation": "MRS",
+    "firstName": "Jane",
+    "lastName": "Smith",
+    "jobTitle": "Clinical Nurse Consultant",
+    "organisation": "Royal North Shore Hospital",
+    "mobile": "0412 345 678",
+    "email": "jane.smith@hospital.com.au"
+  },
+  "patient": null,
+  "delivery": {
+    "recipient": "REQUESTER",
+    "address": {
+      "line1": "1 Reserve Rd",
+      "suburb": "St Leonards",
+      "state": "NSW",
+      "postcode": "2065",
+      "country": "AU"
+    },
+    "instructions": "Ward 5B, Level 3"
+  },
+  "comments": "Please include a sizing guide.",
+  "items": [
+    {
+      "productCode": "936415P",
+      "productName": "Flexima 3S Base Plate",
+      "colour": "Standard",
+      "size": "45 mm coupling · Cut-to-fit 15–30 mm",
+      "quantity": 1
+    },
+    {
+      "productCode": "4450410",
+      "productName": "Cystofix SG Set INT BAL",
+      "colour": "Standard",
+      "size": "Ch 10",
+      "quantity": 1
+    }
+  ],
+  "consent": {
+    "marketingOptIn": true,
+    "privacyPolicyAccepted": true
+  },
+  "source": {
+    "channel": "web",
+    "pageUrl": "https://www.bbraun.com.au/en/sample-request.html"
+  }
+}

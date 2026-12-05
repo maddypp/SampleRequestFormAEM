@@ -1,0 +1,10 @@
+/* ==========================================================================
+   Product filter  (.bbsr-product-filter)  - step 3: cascading dropdowns.
+   ========================================================================== */
+.bbsr-product-filter__fields{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;width:min(900px,100%)}
+.bbsr-product-filter__field{flex:1 1 240px;max-width:300px;text-align:left;animation:bbsr-rise .4s ease both}
+.bbsr-product-filter__label{display:block;font-weight:700;margin-bottom:6px}
+.bbsr-product-filter__select{width:100%;font:inherit;padding:14px 44px 14px 16px;min-height:52px;border-radius:14px;border:2px solid var(--bbsr-line);background:var(--bbsr-card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' viewBox='0 0 14 9'%3E%3Cpath d='M1 1l6 6 6-6' fill='none' stroke='%230b7a6b' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 16px center;appearance:none;color:var(--bbsr-ink);cursor:pointer}
+.bbsr-product-filter__select:focus{border-color:var(--bbsr-teal)}
+.bbsr-product-filter__select--set{border-color:var(--bbsr-teal)}
+.bbsr-product-filter__hint{color:var(--bbsr-muted);font-size:.85rem;margin-top:4px}

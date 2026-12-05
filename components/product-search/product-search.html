@@ -1,0 +1,28 @@
+<!-- ======================================================================
+     COMPONENT: Product Search  (bbsr-product-search)
+     Search box + results listbox. Embedded in the Header.
+     Files: product-search.html / product-search.css / product-search.js
+
+     MULESOFT INTEGRATION (optional): search runs client-side over the product
+     catalogue loaded from the MuleSoft catalog endpoint (see HANDOFF.md, "Catalog").
+     No separate search endpoint is needed today. If one is added later, swap
+     BBSR.catalog.search() in catalog.js; this markup does not change.
+       Input : the text typed here (product name, type or product code)
+       Output: list of products, each optionally with the matching variant
+       UI states: results list / "no results" message / "+N more" hint (see below)
+     ====================================================================== -->
+<div class="bbsr-search" id="bbsr-search" role="search" data-cmp-is="bbsr-product-search">
+  <svg class="bbsr-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  <!-- AEM DIALOG FIELD: Search Placeholder (Text) -->
+  <!-- AEM DIALOG FIELD: Search Accessible Label (Text) - aria-label -->
+  <!-- DYNAMIC DATA: search input. Triggers BBSR.catalog.search() on every keystroke -->
+  <input class="bbsr-search__input" id="bbsr-search-input" type="search" placeholder="Search products or codes" aria-label="Search products" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="false" aria-controls="bbsr-search-results" aria-autocomplete="list">
+  <!-- DYNAMIC DATA: results list, rendered by product-search.js -->
+  <ul class="bbsr-search__results" id="bbsr-search-results" role="listbox" aria-label="Search results" hidden></ul>
+  <span class="bbsr-u-sr-only" id="bbsr-search-live" aria-live="polite"></span>
+
+  <!-- AEM DIALOG FIELD: No Results Message (Text) - {query} is replaced with what the visitor typed -->
+  <template data-bbsr-copy="noResults">No products found for “{query}”. Try a product name or code.</template>
+  <!-- AEM DIALOG FIELD: More Results Hint (Text) - {count} is replaced with the number of hidden results -->
+  <template data-bbsr-copy="moreResults">+{count} more. Keep typing to narrow the results.</template>
+</div>

@@ -1,0 +1,42 @@
+<!-- ======================================================================
+     COMPONENT: Product Filter  (bbsr-product-filter)  - flow step 3
+     Cascading dropdowns that narrow the catalogue:
+       Ostomy     : System -> Pouch type -> Coupling ring size (2-piece only)
+       Continence : Product type
+     Files: product-filter.html / product-filter.css / product-filter.js
+
+     DYNAMIC DATA: the dropdown OPTIONS come from the product catalogue
+     (MuleSoft catalog endpoint, see HANDOFF.md). Authors edit labels and
+     placeholders only; option values are catalogue data.
+     ====================================================================== -->
+<section class="bbsr-step bbsr-product-filter" id="bbsr-product-filter" data-cmp-is="bbsr-product-filter" data-bbsr-flow-step hidden aria-labelledby="bbsr-product-filter-heading">
+  <!-- AEM DIALOG FIELD: Heading - default (Text). Replaced by the ostomy/continence heading once a category is chosen. -->
+  <h2 class="bbsr-step__heading" id="bbsr-product-filter-heading">Narrow it down</h2>
+  <!-- AEM DIALOG FIELD: Intro (Text) -->
+  <p class="bbsr-step__intro" id="bbsr-product-filter-intro">Tell us what you’re after and we’ll show matching products.</p>
+  <!-- DYNAMIC DATA: dropdowns rendered by product-filter.js from the catalogue -->
+  <div class="bbsr-product-filter__fields" id="bbsr-product-filter-fields"></div>
+
+  <!-- AEM DIALOG FIELD: Heading - Ostomy (Text) -->
+  <template data-bbsr-copy="headingOstomy">What kind of ostomy product?</template>
+  <!-- AEM DIALOG FIELD: Heading - Continence (Text) -->
+  <template data-bbsr-copy="headingContinence">What kind of continence product?</template>
+  <!-- AEM DIALOG FIELD: System - Label (Text) -->
+  <template data-bbsr-copy="systemLabel">System</template>
+  <!-- AEM DIALOG FIELD: System - Placeholder (Text) -->
+  <template data-bbsr-copy="systemPlaceholder">Choose a system</template>
+  <!-- AEM DIALOG FIELD: Pouch Type - Label (Text) -->
+  <template data-bbsr-copy="pouchTypeLabel">Pouch type</template>
+  <!-- AEM DIALOG FIELD: Pouch Type - Placeholder (Text) -->
+  <template data-bbsr-copy="pouchTypePlaceholder">Choose a pouch type</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Label (Text) -->
+  <template data-bbsr-copy="ringLabel">Coupling ring size</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Placeholder (Text) -->
+  <template data-bbsr-copy="ringPlaceholder">Choose a size</template>
+  <!-- AEM DIALOG FIELD: Coupling Ring - Help Text (Text) -->
+  <template data-bbsr-copy="ringHint">Matching pouches and baseplates are shown together.</template>
+  <!-- AEM DIALOG FIELD: Continence Product Type - Label (Text) -->
+  <template data-bbsr-copy="continenceLabel">Product type</template>
+  <!-- AEM DIALOG FIELD: Continence Product Type - Placeholder (Text) -->
+  <template data-bbsr-copy="continencePlaceholder">What are you looking for?</template>
+</section>

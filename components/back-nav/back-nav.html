@@ -1,0 +1,14 @@
+<!-- ======================================================================
+     COMPONENT: Back Navigation  (bbsr-back-nav)
+     Floating "Back" button under the header. Steps back one flow step
+     (any element with data-bbsr-flow-step, in page order), closes the
+     product detail, or leaves checkout. Hidden on the first step.
+     Files: back-nav.html / back-nav.css / back-nav.js
+     Label text is UI microcopy (i18n keys back.*), not a dialog field.
+     ====================================================================== -->
+<div class="bbsr-back-nav" id="bbsr-back-nav" data-cmp-is="bbsr-back-nav" hidden>
+  <button class="bbsr-back-nav__button" id="bbsr-back-nav-button" type="button">
+    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="bbsr-back-nav__label">Back</span>
+  </button>
+</div>

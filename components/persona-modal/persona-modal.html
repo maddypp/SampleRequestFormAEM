@@ -1,0 +1,29 @@
+<!-- ======================================================================
+     COMPONENT: Persona Modal  (bbsr-persona-modal)
+     Opens at checkout if the visitor never chose a persona in the hero
+     (e.g. they arrived via search). Choosing an option continues to checkout.
+     Files: persona-modal.html / persona-modal.css / persona-modal.js
+     data-who values are fixed codes ("nurse" | "individual").
+     ====================================================================== -->
+<div class="bbsr-modal bbsr-persona-modal" id="bbsr-persona-modal" data-cmp-is="bbsr-persona-modal" role="dialog" aria-modal="true" aria-labelledby="bbsr-persona-modal-title" hidden>
+  <!-- AEM DIALOG FIELD: Close Button Accessible Label (Text) - aria-label -->
+  <button class="bbsr-modal__close" id="bbsr-persona-modal-close" type="button" aria-label="Close">✕</button>
+  <div class="bbsr-modal__card">
+    <!-- AEM DIALOG FIELD: Title (Text) -->
+    <h2 class="bbsr-modal__title" id="bbsr-persona-modal-title">Who are you ordering for?</h2>
+    <!-- AEM DIALOG FIELD: Intro (Text) -->
+    <p class="bbsr-modal__intro">Tell us before checkout so we can show the right form.</p>
+    <button class="bbsr-persona-modal__option" type="button" data-who="nurse">
+      <!-- AEM DIALOG FIELD: Clinician Option - Title (Text) -->
+      <b class="bbsr-persona-modal__option-title">I’m a clinician ordering for a hospital</b>
+      <!-- AEM DIALOG FIELD: Clinician Option - Description (Text) -->
+      <small class="bbsr-persona-modal__option-text">Ward stock, patient discharge packs or sending to a patient</small>
+    </button>
+    <button class="bbsr-persona-modal__option" type="button" data-who="individual">
+      <!-- AEM DIALOG FIELD: Individual Option - Title (Text) -->
+      <b class="bbsr-persona-modal__option-title">I’m ordering for myself</b>
+      <!-- AEM DIALOG FIELD: Individual Option - Description (Text) -->
+      <small class="bbsr-persona-modal__option-text">Personal use</small>
+    </button>
+  </div>
+</div>

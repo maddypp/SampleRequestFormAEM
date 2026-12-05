@@ -1,0 +1,9 @@
+/* ==========================================================================
+   Contact modal  (.bbsr-contact-modal)  - email / phone / website links.
+   Built on .bbsr-modal (base.css).
+   ========================================================================== */
+.bbsr-contact-modal__row{display:flex;gap:14px;align-items:center;padding:12px;margin:0 -12px;border-radius:14px;color:inherit;text-decoration:none}
+.bbsr-contact-modal__row:hover,.bbsr-contact-modal__row:focus-visible{background:var(--bbsr-teal-soft)}
+.bbsr-contact-modal__icon{flex:0 0 42px;height:42px;border-radius:50%;background:var(--bbsr-teal-soft);color:var(--bbsr-teal);display:flex;align-items:center;justify-content:center}
+.bbsr-contact-modal__label{display:block;color:var(--bbsr-muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.bbsr-contact-modal__value{font-size:1.05rem;overflow-wrap:anywhere}

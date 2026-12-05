@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Header  (.bbsr-header)  - sticky bar: title, search slot, persona pill,
+   contact button, cart button.
+   ========================================================================== */
+.bbsr-header{position:sticky;top:0;z-index:20;background:rgba(247,244,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--bbsr-line);display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;padding:10px 20px}
+.bbsr-header__title{font-family:var(--bbsr-font-heading);font-weight:700;white-space:nowrap}
+
+@media(max-width:700px){
+  .bbsr-header{padding:8px 14px;gap:8px}
+  .bbsr-header__title{margin-right:auto}
+  .bbsr-header .bbsr-pill{padding:6px 11px;font-size:.85rem}
+  .bbsr-header__persona-prefix,.bbsr-header__persona-change{display:none}
+}

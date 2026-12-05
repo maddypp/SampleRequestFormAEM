@@ -1,0 +1,47 @@
+{
+  "clientRequestId": "SR-P4W8ZD",
+  "submittedAt": "2026-12-04T05:07:00.000Z",
+  "locale": "en-AU",
+  "persona": "INDIVIDUAL",
+  "requestType": "PERSONAL_USE",
+  "contactEmail": "sam@example.com",
+  "requester": {
+    "salutation": "NEUTRAL",
+    "firstName": "Sam",
+    "lastName": "Lee",
+    "jobTitle": null,
+    "organisation": null,
+    "mobile": "0411 111 111",
+    "email": "sam@example.com"
+  },
+  "patient": null,
+  "delivery": {
+    "recipient": "REQUESTER",
+    "address": {
+      "line1": "1 Reserve Rd",
+      "suburb": "St Leonards",
+      "state": "NSW",
+      "postcode": "2065",
+      "country": "AU"
+    },
+    "instructions": null
+  },
+  "comments": "Please include a sizing guide.",
+  "items": [
+    {
+      "productCode": "936415P",
+      "productName": "Flexima 3S Base Plate",
+      "colour": "Standard",
+      "size": "45 mm coupling · Cut-to-fit 15–30 mm",
+      "quantity": 1
+    }
+  ],
+  "consent": {
+    "marketingOptIn": true,
+    "privacyPolicyAccepted": true
+  },
+  "source": {
+    "channel": "web",
+    "pageUrl": "https://www.bbraun.com.au/en/sample-request.html"
+  }
+}
